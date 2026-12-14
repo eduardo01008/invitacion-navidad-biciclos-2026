@@ -6,18 +6,19 @@
 <title>INVITACIÓN CENA NAVIDEÑA - EQUIPO BICICLOS 2026-2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600;1,700&family=Montserrat:wght@300;400;600;700&family=Satisfy&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600;1,700&family=Montserrat:wght@300;400;600;700&family=Satisfy&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600;1,700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600;1,700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
   :root {
     --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
     --font-sans: 'Montserrat', 'Segoe UI', Roboto, Arial, sans-serif;
-    --font-script: 'Satisfy', 'Segoe Script', cursive;
 
-    --rojo-gala: #a60d1e;
-    --rojo-oscuro: #3b0309;
-    --verde-pino: #09361f;
-    --verde-bosque: #115734;
+    --biciclos-verde: #1b8a2e;
+    --biciclos-verde-oscuro: #0b3d16;
+    --biciclos-naranja: #f57c00;
+    --biciclos-naranja-brillo: #ff9e2c;
+    --rojo-gala: #9e0d1c;
+    --rojo-oscuro: #2b0408;
     --dorado: #e5b24c;
     --dorado-brillo: #fff0bf;
     --crema: #fcfaf5;
@@ -34,27 +35,28 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background: radial-gradient(circle at top, #6e0814 0%, #240206 52%, #04190e 100%);
+    background: radial-gradient(circle at top, #175c23 0%, #2b0408 55%, #071d0c 100%);
     font-family: var(--font-sans);
     color: var(--crema);
     overflow-x: hidden;
     padding: 32px 16px;
   }
 
-  /* Botón discreto de audio (verde sonando, gris al apagar) */
+  /* Botón discreto de audio (verde Biciclos sonando, gris al apagar) */
   .audio-btn {
     position: fixed;
     top: 34px;
     right: 14px;
     z-index: 20;
-    background: rgba(9, 40, 23, 0.92);
-    color: var(--dorado-brillo);
-    border: 1px solid rgba(229, 178, 76, 0.72);
+    background: rgba(20, 104, 35, 0.94);
+    color: #ffffff;
+    border: 1.5px solid var(--biciclos-naranja);
     border-radius: 999px;
-    padding: 6px 13px;
+    padding: 6px 14px;
     font-family: var(--font-sans);
     font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: 0.4px;
     cursor: pointer;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
     transition: transform 0.2s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
@@ -62,7 +64,7 @@
 
   .audio-btn:hover {
     transform: scale(1.04);
-    background: rgba(17, 68, 40, 0.96);
+    background: rgba(27, 138, 46, 0.98);
   }
 
   .audio-btn.is-muted {
@@ -134,7 +136,7 @@
   .ho-bubble {
     background: rgba(255, 250, 235, 0.96);
     color: #8f0a18;
-    border: 1.5px solid var(--dorado);
+    border: 1.5px solid var(--biciclos-naranja);
     border-radius: 14px 14px 14px 4px;
     padding: 4px 10px;
     font-family: var(--font-serif);
@@ -215,14 +217,14 @@
   }
 
   .bulb.gold {
-    background: radial-gradient(circle at 35% 30%, #fff0b8, #eab308 70%, #854d0e 100%);
-    box-shadow: 0 0 13px rgba(234, 179, 8, 0.75);
+    background: radial-gradient(circle at 35% 30%, #ffd08a, var(--biciclos-naranja) 70%, #854d0e 100%);
+    box-shadow: 0 0 13px rgba(245, 124, 0, 0.8);
     animation: bulbGold 3.4s ease-in-out infinite;
   }
 
   .bulb.green {
-    background: radial-gradient(circle at 35% 30%, #86efac, #15803d 70%, #052e16 100%);
-    box-shadow: 0 0 13px rgba(21, 128, 61, 0.75);
+    background: radial-gradient(circle at 35% 30%, #86efac, var(--biciclos-verde) 70%, #052e16 100%);
+    box-shadow: 0 0 13px rgba(27, 138, 46, 0.8);
     animation: bulbGreen 3.1s ease-in-out infinite;
   }
 
@@ -241,14 +243,14 @@
     50% { opacity: 0.25; transform: scale3d(0.96, 0.96, 1); }
   }
 
-  /* Tarjeta principal con marco que cambia de color */
+  /* Tarjeta principal con identidad verde + naranja + toque navideño */
   .card {
     position: relative;
     z-index: 3;
     width: 100%;
     max-width: 520px;
-    background: linear-gradient(160deg, rgba(116, 10, 22, 0.95) 0%, rgba(50, 3, 9, 0.97) 52%, rgba(8, 42, 24, 0.97) 100%);
-    border: 3px solid #d62839;
+    background: linear-gradient(160deg, rgba(16, 86, 30, 0.96) 0%, rgba(46, 5, 10, 0.97) 54%, rgba(8, 44, 16, 0.98) 100%);
+    border: 3px solid var(--biciclos-verde);
     border-radius: 24px;
     padding: 34px 26px 26px;
     text-align: center;
@@ -256,7 +258,7 @@
     contain: layout style paint;
     animation:
       cardEntrance 0.75s cubic-bezier(0.22, 1, 0.36, 1) both,
-      frameColorShift 8s ease-in-out infinite;
+      frameBrandShift 8s ease-in-out infinite;
     will-change: border-color, box-shadow, transform, opacity;
   }
 
@@ -271,26 +273,22 @@
     }
   }
 
-  @keyframes frameColorShift {
+  @keyframes frameBrandShift {
     0% {
-      border-color: #e0283a;
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 26px rgba(224, 40, 58, 0.42);
+      border-color: #22a83a;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 26px rgba(34, 168, 58, 0.45);
     }
-    25% {
-      border-color: #1e9452;
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 26px rgba(30, 148, 82, 0.42);
+    33% {
+      border-color: var(--biciclos-naranja);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 28px rgba(245, 124, 0, 0.48);
     }
-    50% {
-      border-color: #f2c464;
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 28px rgba(242, 196, 100, 0.45);
-    }
-    75% {
-      border-color: #157347;
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 26px rgba(21, 115, 71, 0.42);
+    66% {
+      border-color: #d62839;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 26px rgba(214, 40, 57, 0.42);
     }
     100% {
-      border-color: #e0283a;
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 26px rgba(224, 40, 58, 0.42);
+      border-color: #22a83a;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 26px rgba(34, 168, 58, 0.45);
     }
   }
 
@@ -305,18 +303,18 @@
     contain: strict;
   }
 
-  /* Iluminación cálida suave */
+  /* Iluminación cálida verde/naranja suave */
   .warm-glow {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 50% 18%, rgba(255, 232, 166, 0.16) 0%, transparent 66%);
+    background: radial-gradient(circle at 50% 18%, rgba(245, 124, 0, 0.16) 0%, rgba(27, 138, 46, 0.08) 45%, transparent 72%);
     animation: warmGlowPulse 4.5s ease-in-out infinite;
     pointer-events: none;
     z-index: 1;
   }
 
   @keyframes warmGlowPulse {
-    0%, 100% { opacity: 0.65; }
+    0%, 100% { opacity: 0.68; }
     50% { opacity: 1; }
   }
 
@@ -325,7 +323,7 @@
     z-index: 3;
   }
 
-  /* Logo PNG sin fondo más grande */
+  /* Logo Biciclos grande y destacado */
   .logo-container {
     width: 315px;
     height: 138px;
@@ -372,80 +370,65 @@
     }
   }
 
-  /* Efecto de iluminación en textos dorados */
+  /* Título principal INVITACIÓN CENA NAVIDEÑA en BOLD y alta legibilidad */
+  .title-bold-gold {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 1.78rem;
+    line-height: 1.18;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: var(--biciclos-naranja-brillo);
+    text-shadow:
+      0 2px 0 rgba(0, 0, 0, 0.85),
+      0 0 14px rgba(245, 124, 0, 0.55);
+    animation: boldTitleGlow 3.2s ease-in-out infinite;
+  }
+
+  @keyframes boldTitleGlow {
+    0%, 100% {
+      color: var(--biciclos-naranja-brillo);
+      text-shadow:
+        0 2px 0 rgba(0, 0, 0, 0.85),
+        0 0 12px rgba(245, 124, 0, 0.45);
+    }
+    50% {
+      color: #ffe0a3;
+      text-shadow:
+        0 2px 0 rgba(0, 0, 0, 0.85),
+        0 0 20px rgba(245, 124, 0, 0.8);
+    }
+  }
+
   .gold-lit {
     color: var(--dorado-brillo);
     text-shadow:
-      0 0 9px rgba(229, 178, 76, 0.65),
-      0 0 22px rgba(229, 178, 76, 0.38);
-    animation: goldIllumination 3.2s ease-in-out infinite;
-  }
-
-  @keyframes goldIllumination {
-    0%, 100% {
-      text-shadow:
-        0 0 8px rgba(229, 178, 76, 0.55),
-        0 0 18px rgba(229, 178, 76, 0.28);
-    }
-    50% {
-      text-shadow:
-        0 0 14px rgba(255, 240, 191, 0.9),
-        0 0 28px rgba(229, 178, 76, 0.62);
-    }
-  }
-
-  /* Dorado metálico auténtico para INVITACIÓN CENA NAVIDEÑA */
-  .title-gold-metallic {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 2.15rem;
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-    background: linear-gradient(
-      115deg,
-      #c98c24 0%,
-      #f6d379 26%,
-      #fff2c6 50%,
-      #d89b2b 74%,
-      #f2c55c 100%
-    );
-    background-size: 220% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 0 10px rgba(212, 152, 42, 0.55)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65));
-    animation: metallicGoldShine 3.6s ease-in-out infinite;
-  }
-
-  @keyframes metallicGoldShine {
-    0%, 100% {
-      background-position: 0% center;
-      filter: drop-shadow(0 0 8px rgba(212, 152, 42, 0.45)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65));
-    }
-    50% {
-      background-position: 100% center;
-      filter: drop-shadow(0 0 16px rgba(242, 197, 92, 0.85)) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.65));
-    }
+      0 1px 4px rgba(0, 0, 0, 0.75),
+      0 0 12px rgba(245, 124, 0, 0.38);
   }
 
   .team-subtitle {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 1.12rem;
-    font-weight: 700;
-    letter-spacing: 3.5px;
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 1.02rem;
+    letter-spacing: 3px;
     text-transform: uppercase;
-    margin-bottom: 8px;
+    color: #ffffff;
+    background: rgba(27, 138, 46, 0.42);
+    border: 1px solid rgba(34, 168, 58, 0.65);
+    border-radius: 999px;
+    display: inline-block;
+    padding: 4px 16px;
+    margin-bottom: 10px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
   }
 
   .highlight-word {
-    color: var(--dorado-brillo);
+    color: var(--biciclos-naranja-brillo);
     font-weight: 700;
     font-style: normal;
-    text-shadow: 0 0 10px rgba(229, 178, 76, 0.48);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
   }
 
   .year-pill {
@@ -454,8 +437,8 @@
     font-size: 1.25rem;
     font-weight: 700;
     letter-spacing: 4px;
-    background: linear-gradient(90deg, rgba(9, 54, 31, 0.9), rgba(166, 13, 30, 0.9));
-    border: 1.5px solid rgba(229, 178, 76, 0.75);
+    background: linear-gradient(90deg, rgba(20, 104, 35, 0.92), rgba(166, 13, 30, 0.92));
+    border: 1.5px solid var(--biciclos-naranja);
     padding: 5px 22px;
     border-radius: 8px;
     margin-bottom: 20px;
@@ -477,15 +460,15 @@
     color: #fffaf0;
     margin-bottom: 18px;
     padding: 12px 14px;
-    background: rgba(255, 248, 231, 0.05);
+    background: rgba(27, 138, 46, 0.14);
     border-radius: 12px;
-    border: 1px solid rgba(229, 178, 76, 0.24);
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(245, 124, 0, 0.36);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
   }
 
   .verse-box {
-    background: rgba(6, 26, 16, 0.72);
-    border: 1px solid rgba(229, 178, 76, 0.48);
+    background: rgba(8, 38, 15, 0.82);
+    border: 1px solid rgba(34, 168, 58, 0.62);
     border-radius: 12px;
     padding: 14px 16px;
     margin-bottom: 22px;
@@ -506,6 +489,7 @@
     font-size: 0.98rem;
     font-weight: 700;
     letter-spacing: 0.8px;
+    color: var(--biciclos-naranja-brillo);
   }
 
   /* Rectángulos separados: etiqueta arriba y dato abajo */
@@ -517,8 +501,8 @@
   }
 
   .info-rect {
-    background: linear-gradient(135deg, rgba(10, 38, 23, 0.88) 0%, rgba(64, 5, 12, 0.88) 100%);
-    border: 1.5px solid rgba(229, 178, 76, 0.58);
+    background: linear-gradient(135deg, rgba(16, 86, 30, 0.9) 0%, rgba(64, 5, 12, 0.9) 100%);
+    border: 1.5px solid rgba(245, 124, 0, 0.65);
     border-radius: 12px;
     padding: 13px 16px;
     display: flex;
@@ -526,21 +510,22 @@
     align-items: center;
     justify-content: center;
     gap: 4px;
-    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.32);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
     transition: transform 0.25s ease, border-color 0.25s ease;
   }
 
   .info-rect:hover {
     transform: translate3d(0, -2px, 0);
-    border-color: var(--dorado-brillo);
+    border-color: var(--biciclos-naranja-brillo);
   }
 
   .info-label {
     font-family: var(--font-sans);
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 2.8px;
-    font-weight: 700;
+    font-weight: 800;
+    color: var(--biciclos-naranja-brillo);
   }
 
   .info-value {
@@ -599,7 +584,7 @@
     transform: translateX(-50%);
     width: 6px;
     height: calc(100% + 7px);
-    background: linear-gradient(90deg, #b8862d, #f7df9c 45%, #c59333);
+    background: linear-gradient(90deg, #c96800, var(--biciclos-naranja-brillo) 45%, #d97706);
     z-index: 3;
   }
 
@@ -610,7 +595,7 @@
     transform: translateY(-50%);
     width: 100%;
     height: 6px;
-    background: linear-gradient(180deg, #b8862d, #f7df9c 45%, #c59333);
+    background: linear-gradient(180deg, #c96800, var(--biciclos-naranja-brillo) 45%, #d97706);
     z-index: 2;
   }
 
@@ -622,7 +607,7 @@
     width: 18px;
     height: 7px;
     border-radius: 50%;
-    background: radial-gradient(circle, #fff3c4, #d4a13a);
+    background: radial-gradient(circle, #ffe4b0, var(--biciclos-naranja));
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
     z-index: 4;
   }
@@ -640,11 +625,11 @@
   .gift-box-green {
     width: 46px;
     height: 42px;
-    background: linear-gradient(115deg, #166534 0%, #0d4723 65%, #062914 100%);
+    background: linear-gradient(115deg, var(--biciclos-verde) 0%, #115e1e 65%, #072e0e 100%);
   }
 
   .gift-box-green .lid {
-    background: linear-gradient(115deg, #1d7a40 0%, #10542a 70%, #073018 100%);
+    background: linear-gradient(115deg, #22a83a 0%, #157325 70%, #093811 100%);
   }
 
   .gift-box-crimson {
@@ -657,21 +642,37 @@
     background: linear-gradient(115deg, #b9192b 0%, #7d0a17 70%, #4d040c 100%);
   }
 
-  /* Firma final en caligrafía cursiva elegante */
-  .footer-signature {
+  /* Firma institucional de la empresa + crédito de autoría */
+  .footer-company {
     margin-top: 12px;
     padding-top: 12px;
-    border-top: 1px solid rgba(229, 178, 76, 0.32);
-    font-family: var(--font-script);
-    font-size: 1.55rem;
-    line-height: 1.3;
-    letter-spacing: 0.6px;
-    opacity: 1;
+    border-top: 1px solid rgba(245, 124, 0, 0.42);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
   }
 
-  .footer-signature span {
-    font-size: 1.72rem;
-    margin-left: 4px;
+  .footer-company .tagline {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 2.2px;
+    color: var(--biciclos-naranja-brillo);
+  }
+
+  .footer-company .author-credit {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: none;
+    color: rgba(252, 250, 245, 0.85);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -682,21 +683,18 @@
     .logo-container,
     .year-pill,
     .real-gift,
-    .gold-lit,
-    .title-gold-metallic {
+    .title-bold-gold {
       animation: none !important;
     }
   }
 
   @media (max-width: 440px) {
     .logo-container { width: 275px; height: 120px; }
-    .title-gold-metallic { font-size: 1.72rem; }
-    .team-subtitle { font-size: 0.98rem; letter-spacing: 2.5px; }
+    .title-bold-gold { font-size: 1.42rem; letter-spacing: 0.5px; }
+    .team-subtitle { font-size: 0.9rem; letter-spacing: 2.2px; }
     .card { padding: 28px 18px 22px; }
     .message-main { font-size: 1.08rem; }
     .info-value { font-size: 1.12rem; }
-    .footer-signature { font-size: 1.38rem; }
-    .footer-signature span { font-size: 1.52rem; }
     .santa-img { width: 92px; }
   }
 </style>
@@ -743,13 +741,13 @@
     <canvas id="snow-inner"></canvas>
 
     <div class="card-content">
-      <!-- Logo PNG sin fondo -->
+      <!-- Logo Biciclos -->
       <div class="logo-container">
         <img src="logo-biciclos.png" alt="Logo Biciclos" decoding="async">
       </div>
 
-      <h1 class="title-gold-metallic anim-block d1">INVITACIÓN CENA NAVIDEÑA</h1>
-      <div class="team-subtitle gold-lit anim-block d1">EQUIPO BICICLOS</div>
+      <h1 class="title-bold-gold anim-block d1">INVITACIÓN CENA NAVIDEÑA</h1>
+      <div class="team-subtitle anim-block d1">EQUIPO BICICLOS</div>
       <div class="year-pill gold-lit anim-block d2">2026-2027</div>
 
       <p class="message-main anim-block d3">
@@ -760,23 +758,23 @@
         <p class="verse-text gold-lit">
           «No os acordéis de las cosas pasadas, ni traigáis a memoria las cosas antiguas. He aquí que yo hago <span class="highlight-word">cosa nuevas</span>, para cada uno de ustedes»
         </p>
-        <span class="verse-cite-bottom gold-lit">(Isaías 43:18-19)</span>
+        <span class="verse-cite-bottom">(Isaías 43:18-19)</span>
       </div>
 
       <!-- Rectángulos separados: etiqueta arriba y dato abajo -->
       <div class="info-grid anim-block d5">
         <div class="info-rect">
-          <span class="info-label gold-lit">Lugar</span>
+          <span class="info-label">Lugar</span>
           <span class="info-value">Hotel Casa Nery</span>
         </div>
 
         <div class="info-rect">
-          <span class="info-label gold-lit">Dia</span>
+          <span class="info-label">Dia</span>
           <span class="info-value">20 diciembre 2026</span>
         </div>
 
         <div class="info-rect">
-          <span class="info-label gold-lit">Hora</span>
+          <span class="info-label">Hora</span>
           <span class="info-value">6:30pm</span>
         </div>
       </div>
@@ -805,9 +803,11 @@
         </div>
       </div>
 
-      <!-- Firma en caligrafía cursiva elegante -->
-      <footer class="footer-signature gold-lit">
-        creator By <span>Melendez</span>
+      <!-- Firma institucional de la empresa con tu crédito -->
+      <footer class="footer-company">
+        BICICLOS
+        <span class="tagline">TU MUNDO EN FERRETERÍA</span>
+        <span class="author-credit">Creado por Melendez</span>
       </footer>
     </div>
   </main>

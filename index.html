@@ -6,16 +6,20 @@
 <title>Cena Navideña 2026 - 2027 | Biciclos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Montserrat:wght@300;400;600;700&family=Satisfy&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Montserrat:wght@300;400;600;700&family=Satisfy&display=swap" rel="stylesheet"></noscript>
 <style>
   :root {
-    --rojo-profundo: #6b0712;
-    --rojo-oscuro: #330207;
-    --verde-pino: #082e1a;
-    --verde-bosque: #0f4729;
-    --dorado: #e8be66;
-    --dorado-suave: #f7dfa3;
+    --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Montserrat', 'Segoe UI', Roboto, Arial, sans-serif;
+    --font-script: 'Satisfy', 'Segoe Script', cursive;
+
+    --rojo-gala: #a60d1e;
+    --rojo-oscuro: #3b0309;
+    --verde-pino: #09361f;
+    --verde-bosque: #115734;
+    --dorado: #f2c464;
+    --dorado-brillo: #fff0bf;
     --crema: #fcfaf5;
   }
 
@@ -30,27 +34,27 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background: radial-gradient(circle at top, #590610 0%, #200205 52%, #04170d 100%);
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: radial-gradient(circle at top, #6e0814 0%, #240206 52%, #04190e 100%);
+    font-family: var(--font-sans);
     color: var(--crema);
     overflow-x: hidden;
-    padding: 28px 16px;
+    padding: 32px 16px;
   }
 
-  /* Botón discreto para controlar el audio */
+  /* Botón discreto de audio */
   .audio-btn {
     position: fixed;
     top: 34px;
     right: 14px;
-    z-index: 10;
-    background: rgba(8, 36, 21, 0.88);
-    color: var(--dorado-suave);
-    border: 1px solid rgba(232, 190, 102, 0.65);
+    z-index: 20;
+    background: rgba(9, 40, 23, 0.9);
+    color: var(--dorado-brillo);
+    border: 1px solid rgba(242, 196, 100, 0.7);
     border-radius: 999px;
-    padding: 6px 12px;
+    padding: 6px 13px;
+    font-family: var(--font-sans);
     font-size: 0.72rem;
     font-weight: 600;
-    letter-spacing: 0.6px;
     cursor: pointer;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
     transition: transform 0.2s ease, background-color 0.2s ease;
@@ -58,17 +62,83 @@
 
   .audio-btn:hover {
     transform: scale(1.04);
-    background: rgba(15, 58, 35, 0.95);
+    background: rgba(17, 68, 40, 0.95);
   }
 
-  /* Canvas de copos de nieve */
-  #snow-canvas {
+  /* Nieve exterior en pantalla completa */
+  #snow-outer {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
-    z-index: 1;
+    z-index: 2;
+  }
+
+  /* Santa volador con "Ho, ho, ho!" */
+  .santa-flight {
+    position: fixed;
+    top: 16%;
+    left: -240px;
+    z-index: 4;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: flySanta 14s linear infinite;
+    will-change: transform;
+  }
+
+  @keyframes flySanta {
+    0% {
+      transform: translateX(0) translateY(0);
+      opacity: 0;
+    }
+    6% {
+      opacity: 1;
+    }
+    25% {
+      transform: translateX(30vw) translateY(-14px);
+    }
+    50% {
+      transform: translateX(58vw) translateY(10px);
+    }
+    75% {
+      transform: translateX(85vw) translateY(-10px);
+    }
+    94% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(calc(100vw + 240px)) translateY(0);
+      opacity: 0;
+    }
+  }
+
+  .ho-bubble {
+    background: rgba(255, 250, 235, 0.96);
+    color: #8f0a18;
+    border: 1.5px solid var(--dorado);
+    border-radius: 14px 14px 14px 4px;
+    padding: 4px 10px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    animation: bobBubble 1.1s ease-in-out infinite;
+  }
+
+  @keyframes bobBubble {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+
+  .santa-svg {
+    width: 82px;
+    height: 46px;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
   }
 
   /* Guirnalda superior de luces navideñas */
@@ -79,7 +149,7 @@
     width: 100%;
     display: flex;
     justify-content: space-around;
-    z-index: 3;
+    z-index: 5;
     pointer-events: none;
     padding: 0 10px;
   }
@@ -90,7 +160,7 @@
     height: 20px;
     border-radius: 50% 50% 45% 45% / 35% 35% 65% 65%;
     margin-top: 7px;
-    will-change: opacity;
+    will-change: opacity, transform;
   }
 
   .bulb::before {
@@ -117,135 +187,160 @@
 
   .bulb.red {
     background: radial-gradient(circle at 35% 30%, #ff6b78, #c81024 70%, #730410 100%);
-    box-shadow: 0 0 12px rgba(225, 29, 46, 0.75);
-    animation: gentleBulbRed 3.4s ease-in-out infinite;
+    box-shadow: 0 0 13px rgba(225, 29, 46, 0.8);
+    animation: bulbRed 2.8s ease-in-out infinite;
   }
 
   .bulb.gold {
     background: radial-gradient(circle at 35% 30%, #fff0b8, #eab308 70%, #854d0e 100%);
-    box-shadow: 0 0 12px rgba(234, 179, 8, 0.7);
-    animation: gentleBulbGold 4.0s ease-in-out infinite;
+    box-shadow: 0 0 13px rgba(234, 179, 8, 0.75);
+    animation: bulbGold 3.4s ease-in-out infinite;
   }
 
   .bulb.green {
     background: radial-gradient(circle at 35% 30%, #86efac, #15803d 70%, #052e16 100%);
-    box-shadow: 0 0 12px rgba(21, 128, 61, 0.7);
-    animation: gentleBulbGreen 3.7s ease-in-out infinite;
+    box-shadow: 0 0 13px rgba(21, 128, 61, 0.75);
+    animation: bulbGreen 3.1s ease-in-out infinite;
   }
 
-  @keyframes gentleBulbRed {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.35; }
+  @keyframes bulbRed {
+    0%, 100% { opacity: 1; transform: scale(1.04); }
+    50% { opacity: 0.28; transform: scale(0.96); }
   }
 
-  @keyframes gentleBulbGold {
-    0%, 100% { opacity: 0.35; }
-    50% { opacity: 1; }
+  @keyframes bulbGold {
+    0%, 100% { opacity: 0.28; transform: scale(0.96); }
+    50% { opacity: 1; transform: scale(1.05); }
   }
 
-  @keyframes gentleBulbGreen {
-    0%, 100% { opacity: 0.95; }
-    50% { opacity: 0.32; }
+  @keyframes bulbGreen {
+    0%, 100% { opacity: 0.96; transform: scale(1.04); }
+    50% { opacity: 0.25; transform: scale(0.96); }
   }
 
-  /* Tarjeta principal con marco que cambia suavemente de color */
+  /* Tarjeta principal con marco que cambia de color */
   .card {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     width: 100%;
     max-width: 520px;
-    background: linear-gradient(160deg, rgba(110, 9, 20, 0.96) 0%, rgba(48, 3, 8, 0.98) 54%, rgba(7, 39, 22, 0.98) 100%);
-    border: 2.5px solid #c9182b;
-    border-radius: 22px;
-    padding: 34px 26px 24px;
+    background: linear-gradient(160deg, rgba(116, 10, 22, 0.95) 0%, rgba(50, 3, 9, 0.97) 52%, rgba(8, 42, 24, 0.97) 100%);
+    border: 3px solid #d62839;
+    border-radius: 24px;
+    padding: 34px 26px 26px;
     text-align: center;
-    box-shadow:
-      0 22px 52px rgba(0, 0, 0, 0.72),
-      inset 0 0 24px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
     animation:
-      cardAppear 0.75s ease-out both,
-      borderColorCycle 9s ease-in-out infinite;
+      cardEntrance 0.8s cubic-bezier(0.22, 1, 0.36, 1) both,
+      frameColorShift 8s ease-in-out infinite;
     will-change: border-color, box-shadow, transform, opacity;
   }
 
-  @keyframes cardAppear {
+  @keyframes cardEntrance {
     from {
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(20px) scale(0.98);
     }
     to {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
   }
 
-  @keyframes borderColorCycle {
+  @keyframes frameColorShift {
     0% {
-      border-color: #d62839;
-      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.72), 0 0 22px rgba(214, 40, 57, 0.35);
+      border-color: #e0283a;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 26px rgba(224, 40, 58, 0.42);
     }
-    33% {
-      border-color: #1f8a4c;
-      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.72), 0 0 22px rgba(31, 138, 76, 0.38);
+    25% {
+      border-color: #1e9452;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 26px rgba(30, 148, 82, 0.42);
     }
-    66% {
-      border-color: #e8be66;
-      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.72), 0 0 22px rgba(232, 190, 102, 0.35);
+    50% {
+      border-color: #f2c464;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 28px rgba(242, 196, 100, 0.45);
+    }
+    75% {
+      border-color: #157347;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 26px rgba(21, 115, 71, 0.42);
     }
     100% {
-      border-color: #d62839;
-      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.72), 0 0 22px rgba(214, 40, 57, 0.35);
+      border-color: #e0283a;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 26px rgba(224, 40, 58, 0.42);
     }
   }
 
-  /* Iluminación cálida estable */
-  .ambient-light {
+  /* Nieve dentro de la tarjeta */
+  #snow-inner {
     position: absolute;
     inset: 0;
-    border-radius: 20px;
-    background: radial-gradient(circle at 50% 15%, rgba(247, 223, 163, 0.11) 0%, transparent 65%);
+    width: 100%;
+    height: 100%;
     pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Iluminación cálida suave */
+  .warm-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 18%, rgba(255, 232, 166, 0.16) 0%, transparent 66%);
+    animation: warmGlowPulse 4.5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  @keyframes warmGlowPulse {
+    0%, 100% { opacity: 0.65; }
+    50% { opacity: 1; }
   }
 
   .card-content {
     position: relative;
-    z-index: 2;
+    z-index: 3;
   }
 
   /* Logo PNG sin fondo */
   .logo-container {
-    width: 210px;
-    height: 88px;
+    width: 215px;
+    height: 90px;
     margin: 0 auto 14px;
     display: flex;
     align-items: center;
     justify-content: center;
+    animation: logoFloat 3.6s ease-in-out infinite;
+    will-change: transform;
   }
 
   .logo-container img {
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
-    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+    filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.6));
   }
 
-  /* Entrada limpia y profesional de textos */
-  .fade-in {
+  @keyframes logoFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  /* Animaciones de entrada y movimiento suave en textos */
+  .anim-block {
     opacity: 0;
-    animation: fadeInClean 0.7s ease-out forwards;
+    animation: smoothReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
-  .d1 { animation-delay: 0.1s; }
-  .d2 { animation-delay: 0.2s; }
-  .d3 { animation-delay: 0.3s; }
-  .d4 { animation-delay: 0.4s; }
-  .d5 { animation-delay: 0.5s; }
-  .d6 { animation-delay: 0.6s; }
+  .d1 { animation-delay: 0.12s; }
+  .d2 { animation-delay: 0.24s; }
+  .d3 { animation-delay: 0.36s; }
+  .d4 { animation-delay: 0.48s; }
+  .d5 { animation-delay: 0.60s; }
+  .d6 { animation-delay: 0.72s; }
 
-  @keyframes fadeInClean {
+  @keyframes smoothReveal {
     from {
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(12px);
     }
     to {
       opacity: 1;
@@ -253,110 +348,150 @@
     }
   }
 
+  /* Efecto de iluminación en textos dorados */
+  .gold-lit {
+    color: var(--dorado-brillo);
+    text-shadow:
+      0 0 8px rgba(242, 196, 100, 0.55),
+      0 0 20px rgba(242, 196, 100, 0.3);
+    animation: goldIllumination 3.2s ease-in-out infinite;
+    will-change: text-shadow;
+  }
+
+  @keyframes goldIllumination {
+    0%, 100% {
+      text-shadow:
+        0 0 7px rgba(242, 196, 100, 0.45),
+        0 0 16px rgba(242, 196, 100, 0.22);
+    }
+    50% {
+      text-shadow:
+        0 0 12px rgba(255, 240, 191, 0.85),
+        0 0 26px rgba(242, 196, 100, 0.5);
+    }
+  }
+
+  .highlight-word {
+    color: var(--dorado-brillo);
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(242, 196, 100, 0.45);
+  }
+
   .kicker {
+    font-family: var(--font-sans);
     font-size: 0.72rem;
     letter-spacing: 3.5px;
     text-transform: uppercase;
-    color: var(--dorado-suave);
     margin-bottom: 6px;
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .title-main {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 2.45rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 2.85rem;
     font-weight: 700;
-    line-height: 1.15;
-    color: var(--dorado-suave);
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    line-height: 1.08;
     margin-bottom: 8px;
   }
 
   .year-pill {
     display: inline-block;
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 1.05rem;
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
     font-weight: 700;
     letter-spacing: 4px;
-    color: #ffffff;
-    background: rgba(8, 36, 21, 0.85);
-    border: 1px solid rgba(232, 190, 102, 0.7);
-    padding: 5px 20px;
-    border-radius: 6px;
+    background: linear-gradient(90deg, rgba(9, 54, 31, 0.9), rgba(166, 13, 30, 0.9));
+    border: 1.5px solid rgba(242, 196, 100, 0.75);
+    padding: 5px 22px;
+    border-radius: 8px;
     margin-bottom: 20px;
+    animation: pillGentlePulse 3.6s ease-in-out infinite;
+  }
+
+  @keyframes pillGentlePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.025); }
   }
 
   .message-main {
-    font-size: 0.94rem;
-    line-height: 1.68;
+    font-family: var(--font-sans);
+    font-size: 0.93rem;
+    line-height: 1.7;
     color: var(--crema);
     margin-bottom: 18px;
     padding: 0 6px;
   }
 
   .verse-box {
-    background: rgba(6, 24, 15, 0.65);
-    border: 1px solid rgba(232, 190, 102, 0.42);
-    border-radius: 10px;
+    background: rgba(6, 26, 16, 0.72);
+    border: 1px solid rgba(242, 196, 100, 0.48);
+    border-radius: 12px;
     padding: 14px 16px;
     margin-bottom: 22px;
   }
 
   .verse-text {
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-serif);
     font-style: italic;
-    font-size: 0.9rem;
-    line-height: 1.62;
-    color: var(--dorado-suave);
+    font-size: 1.04rem;
+    line-height: 1.55;
     margin-bottom: 6px;
   }
 
   .verse-ref {
     display: block;
+    font-family: var(--font-sans);
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: var(--dorado);
   }
 
-  /* Rectángulos separados para Lugar, Día y Hora */
+  /* Rectángulos separados: etiqueta arriba y dato abajo */
   .info-grid {
     display: flex;
     flex-direction: column;
-    gap: 11px;
+    gap: 12px;
     margin-bottom: 24px;
   }
 
   .info-rect {
-    background: linear-gradient(90deg, rgba(10, 34, 21, 0.85) 0%, rgba(56, 5, 11, 0.85) 100%);
-    border: 1px solid rgba(232, 190, 102, 0.55);
-    border-radius: 10px;
-    padding: 12px 18px;
+    background: linear-gradient(135deg, rgba(10, 38, 23, 0.88) 0%, rgba(64, 5, 12, 0.88) 100%);
+    border: 1.5px solid rgba(242, 196, 100, 0.58);
+    border-radius: 12px;
+    padding: 13px 16px;
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
     align-items: center;
-    gap: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    justify-content: center;
+    gap: 4px;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.32);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .info-rect:hover {
+    transform: translateY(-2px);
+    border-color: var(--dorado-brillo);
   }
 
   .info-label {
-    font-size: 0.72rem;
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
     text-transform: uppercase;
-    letter-spacing: 2.2px;
-    color: var(--dorado);
+    letter-spacing: 2.8px;
     font-weight: 700;
   }
 
   .info-value {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 1.05rem;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
     font-weight: 700;
     color: #ffffff;
-    text-align: right;
+    letter-spacing: 0.4px;
   }
 
-  /* Regalos navideños con aspecto realista de caja y tapa */
+  /* Regalos navideños realistas con leve movimiento */
   .gifts-showcase {
     display: flex;
     justify-content: center;
@@ -369,6 +504,21 @@
     position: relative;
     border-radius: 3px;
     box-shadow: 0 10px 18px rgba(0, 0, 0, 0.55);
+    animation: giftSway 3.4s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .real-gift:nth-child(2) {
+    animation-delay: 0.4s;
+  }
+
+  .real-gift:nth-child(3) {
+    animation-delay: 0.8s;
+  }
+
+  @keyframes giftSway {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
   }
 
   .real-gift .lid {
@@ -447,49 +597,43 @@
     background: linear-gradient(115deg, #b9192b 0%, #7d0a17 70%, #4d040c 100%);
   }
 
-  /* Firma final bien cursiva y con trazo de letra carta */
+  /* Firma final en caligrafía cursiva refinada */
   .footer-signature {
     margin-top: 10px;
     padding-top: 12px;
-    border-top: 1px solid rgba(232, 190, 102, 0.25);
-    font-family: 'Alex Brush', 'Great Vibes', 'Brush Script MT', 'Segoe Script', cursive;
-    font-style: italic;
-    font-size: 1.95rem;
-    line-height: 1.25;
-    color: var(--dorado-suave);
-    letter-spacing: 1px;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    border-top: 1px solid rgba(242, 196, 100, 0.28);
+    font-family: var(--font-script);
+    font-size: 1.55rem;
+    line-height: 1.3;
+    letter-spacing: 0.6px;
   }
 
   .footer-signature span {
-    font-family: 'Great Vibes', 'Alex Brush', 'Brush Script MT', cursive;
-    font-size: 2.15rem;
-    color: var(--dorado);
-    font-weight: 400;
-    margin-left: 3px;
+    font-size: 1.72rem;
+    margin-left: 4px;
   }
 
   @media (max-width: 440px) {
-    .title-main { font-size: 2.05rem; }
+    .title-main { font-size: 2.3rem; }
     .card { padding: 28px 18px 22px; }
-    .info-rect { padding: 11px 14px; }
-    .info-value { font-size: 0.96rem; }
-    .footer-signature { font-size: 1.72rem; }
-    .footer-signature span { font-size: 1.9rem; }
+    .info-value { font-size: 1.12rem; }
+    .footer-signature { font-size: 1.38rem; }
+    .footer-signature span { font-size: 1.52rem; }
+    .santa-svg { width: 68px; height: 38px; }
   }
 </style>
 </head>
 <body>
 
-  <!-- Audio navideño (coloca navidad.mp3 junto a index.html) -->
+  <!-- Audio navideño (navidad.mp3 junto a index.html) -->
   <audio id="bg-music" src="navidad.mp3" loop preload="auto" autoplay playsinline></audio>
 
-  <!-- Control rápido de sonido -->
+  <!-- Botón de audio -->
   <button id="audio-toggle" class="audio-btn" type="button" aria-label="Controlar música navideña">
     Música: Activada
   </button>
 
-  <!-- Luces navideñas superiores -->
+  <!-- Guirnalda superior de luces navideñas -->
   <div class="lights-wire" aria-hidden="true">
     <div class="bulb red"></div>
     <div class="bulb gold"></div>
@@ -505,12 +649,39 @@
     <div class="bulb green"></div>
   </div>
 
-  <!-- Copos de nieve en Canvas -->
-  <canvas id="snow-canvas"></canvas>
+  <!-- Santa volador diciendo Ho, ho, ho! -->
+  <div class="santa-flight" aria-hidden="true">
+    <div class="ho-bubble">¡Ho, ho, ho!</div>
+    <svg class="santa-svg" viewBox="0 0 120 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Trineo rojo y dorado -->
+      <path d="M16 42H68C75 42 80 37 82 31H74C72 34 69 36 65 36H22C18 36 15 33 14 29H8C9 37 12 42 16 42Z" fill="#c81024"/>
+      <path d="M12 46H78C82 46 85 43 86 40H82C81 42 79 43 76 43H12V46Z" fill="#f2c464"/>
+      <!-- Santa -->
+      <circle cx="44" cy="24" r="7" fill="#fcd5b5"/>
+      <path d="M36 22C37 14 48 13 53 19L48 22L36 22Z" fill="#d61c2f"/>
+      <circle cx="53" cy="19" r="3" fill="#ffffff"/>
+      <rect x="37" y="21" width="14" height="3.5" rx="1.5" fill="#ffffff"/>
+      <path d="M38 26C38 32 49 32 50 26H38Z" fill="#ffffff"/>
+      <path d="M35 31H53L55 37H34L35 31Z" fill="#c81024"/>
+      <!-- Reno al frente -->
+      <ellipse cx="99" cy="33" rx="9" ry="5.5" fill="#8b5a2b"/>
+      <circle cx="107" cy="27" r="4.5" fill="#8b5a2b"/>
+      <circle cx="111.5" cy="27" r="1.8" fill="#e11d2e"/>
+      <path d="M106 23L104 17M106 19L102 18M108 23L110 17M108 19L112 18" stroke="#f2c464" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M93 38L91 44M97 38L97 44M103 38L105 44" stroke="#6e441e" stroke-width="2" stroke-linecap="round"/>
+      <!-- Rienda -->
+      <line x1="80" y1="35" x2="92" y2="31" stroke="#f2c464" stroke-width="1.2"/>
+    </svg>
+  </div>
+
+  <!-- Copos de nieve por fuera de la tarjeta -->
+  <canvas id="snow-outer"></canvas>
 
   <!-- Tarjeta principal -->
   <main class="card">
-    <div class="ambient-light"></div>
+    <div class="warm-glow"></div>
+    <!-- Copos de nieve por dentro de la tarjeta -->
+    <canvas id="snow-inner"></canvas>
 
     <div class="card-content">
       <!-- Logo PNG sin fondo -->
@@ -518,41 +689,41 @@
         <img src="logo-biciclos.png" alt="Logo Biciclos">
       </div>
 
-      <p class="kicker fade-in d1">Invitación</p>
-      <h1 class="title-main fade-in d2">Cena Navideña</h1>
-      <div class="year-pill fade-in d2">2026 - 2027</div>
+      <p class="kicker gold-lit anim-block d1">Invitación Especial</p>
+      <h1 class="title-main gold-lit anim-block d2">Cena Navideña</h1>
+      <div class="year-pill gold-lit anim-block d2">2026 - 2027</div>
 
-      <p class="message-main fade-in d3">
-        Agradecemos todo lo vivido en el 2026 y queremos empezar el 2027 rodeados de quienes más queremos. ¡Te invitamos a ser parte de Nuestra Cena Fin de año y compartir este momento con nosotros!
+      <p class="message-main anim-block d3">
+        Agradecemos todo lo vivido en el <span class="highlight-word">2026</span> y queremos empezar el <span class="highlight-word">2027</span> rodeados de quienes más queremos. ¡Te invitamos a ser parte de <span class="highlight-word">Nuestra Cena Fin de año</span> y compartir este momento con nosotros!
       </p>
 
-      <div class="verse-box fade-in d4">
-        <p class="verse-text">
-          «No os acordéis de las cosas pasadas, ni traigáis a memoria las cosas antiguas. He aquí que yo hago cosa nuevas, para cada uno de ustedes»
+      <div class="verse-box anim-block d4">
+        <p class="verse-text gold-lit">
+          «No os acordéis de las cosas pasadas, ni traigáis a memoria las cosas antiguas. He aquí que yo hago <span class="highlight-word">cosa nuevas</span>, para cada uno de ustedes»
         </p>
-        <span class="verse-ref">(Isaías 43:18-19)</span>
+        <span class="verse-ref gold-lit">(Isaías 43:18-19)</span>
       </div>
 
-      <!-- Rectángulos separados para Lugar, Día y Hora -->
-      <div class="info-grid fade-in d5">
+      <!-- Rectángulos separados: etiqueta arriba y dato abajo -->
+      <div class="info-grid anim-block d5">
         <div class="info-rect">
-          <span class="info-label">Lugar</span>
+          <span class="info-label gold-lit">Lugar</span>
           <span class="info-value">Hotel Casa Nery</span>
         </div>
 
         <div class="info-rect">
-          <span class="info-label">Día</span>
-          <span class="info-value">20 de Diciembre, 2026</span>
+          <span class="info-label gold-lit">Día</span>
+          <span class="info-value">30 de Diciembre, 2026</span>
         </div>
 
         <div class="info-rect">
-          <span class="info-label">Hora</span>
+          <span class="info-label gold-lit">Hora</span>
           <span class="info-value">6:30 PM</span>
         </div>
       </div>
 
       <!-- Regalos navideños realistas -->
-      <div class="gifts-showcase fade-in d6" aria-hidden="true">
+      <div class="gifts-showcase anim-block d6" aria-hidden="true">
         <div class="real-gift gift-box-red">
           <div class="lid"></div>
           <div class="ribbon-v"></div>
@@ -575,15 +746,15 @@
         </div>
       </div>
 
-      <!-- Firma en letra carta cursiva -->
-      <footer class="footer-signature fade-in d6">
+      <!-- Firma en caligrafía cursiva elegante -->
+      <footer class="footer-signature gold-lit anim-block d6">
         creator By <span>Melendez</span>
       </footer>
     </div>
   </main>
 
   <script>
-    // --- Control de audio: reproducir al abrir y detener al cerrar ---
+    // --- Audio: reproducir al abrir y detener al cerrar ---
     const bgMusic = document.getElementById('bg-music');
     const audioBtn = document.getElementById('audio-toggle');
     let userMuted = false;
@@ -646,37 +817,51 @@
       }
     });
 
-    // --- Copos de nieve en Canvas ---
-    const canvas = document.getElementById('snow-canvas');
-    const ctx = canvas.getContext('2d', { alpha: true });
+    // --- Copos de nieve por fuera y por dentro de la tarjeta ---
+    const outerCanvas = document.getElementById('snow-outer');
+    const outerCtx = outerCanvas.getContext('2d', { alpha: true });
 
-    let width = canvas.width = window.innerWidth;
-    let height = canvas.height = window.innerHeight;
+    const innerCanvas = document.getElementById('snow-inner');
+    const innerCtx = innerCanvas.getContext('2d', { alpha: true });
+    const cardEl = document.querySelector('.card');
 
-    window.addEventListener('resize', () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    }, { passive: true });
+    let outerW = outerCanvas.width = window.innerWidth;
+    let outerH = outerCanvas.height = window.innerHeight;
+    let innerW = innerCanvas.width = cardEl.clientWidth;
+    let innerH = innerCanvas.height = cardEl.clientHeight;
 
-    const flakeCount = Math.min(42, Math.floor(width / 26));
+    function syncSizes() {
+      outerW = outerCanvas.width = window.innerWidth;
+      outerH = outerCanvas.height = window.innerHeight;
+      innerW = innerCanvas.width = cardEl.clientWidth;
+      innerH = innerCanvas.height = cardEl.clientHeight;
+    }
 
-    const flakes = Array.from({ length: flakeCount }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      size: Math.random() * 5.5 + 4.5,
-      speedY: Math.random() * 0.75 + 0.35,
-      driftX: Math.random() * 0.4 - 0.2,
-      angle: Math.random() * Math.PI * 2,
-      spin: (Math.random() - 0.5) * 0.012,
-      alpha: Math.random() * 0.45 + 0.35
-    }));
+    window.addEventListener('resize', syncSizes, { passive: true });
+    window.addEventListener('load', syncSizes, { passive: true });
 
-    function drawSnowflake(f) {
+    function createFlakes(count, w, h, minSize, maxSize) {
+      return Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        size: Math.random() * (maxSize - minSize) + minSize,
+        speedY: Math.random() * 0.7 + 0.32,
+        driftX: Math.random() * 0.36 - 0.18,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.012,
+        alpha: Math.random() * 0.42 + 0.32
+      }));
+    }
+
+    const outerFlakes = createFlakes(Math.min(36, Math.floor(outerW / 32)), outerW, outerH, 4.5, 9.5);
+    const innerFlakes = createFlakes(18, innerW, innerH, 3.5, 7);
+
+    function drawSnowflake(ctx, f) {
       ctx.save();
       ctx.translate(f.x, f.y);
       ctx.rotate(f.angle);
-      ctx.strokeStyle = `rgba(255, 253, 248, ${f.alpha})`;
-      ctx.lineWidth = 1.15;
+      ctx.strokeStyle = `rgba(255, 252, 245, ${f.alpha})`;
+      ctx.lineWidth = 1.1;
       ctx.lineCap = 'round';
 
       const r = f.size;
@@ -686,12 +871,10 @@
         ctx.beginPath();
         ctx.moveTo(0, 0);
         ctx.lineTo(0, -r);
-
         ctx.moveTo(0, -r * 0.58);
         ctx.lineTo(-branch, -r * 0.85);
         ctx.moveTo(0, -r * 0.58);
         ctx.lineTo(branch, -r * 0.85);
-
         ctx.stroke();
         ctx.rotate(Math.PI / 3);
       }
@@ -699,29 +882,40 @@
       ctx.restore();
     }
 
-    function renderSnow() {
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < flakes.length; i++) {
-        const f = flakes[i];
-        drawSnowflake(f);
-
+    function stepFlakes(list, w, h) {
+      for (let i = 0; i < list.length; i++) {
+        const f = list[i];
         f.y += f.speedY;
         f.x += f.driftX + Math.sin(f.y * 0.012) * 0.22;
         f.angle += f.spin;
 
-        if (f.y > height + 16) {
-          f.y = -16;
-          f.x = Math.random() * width;
+        if (f.y > h + 14) {
+          f.y = -14;
+          f.x = Math.random() * w;
         }
-        if (f.x > width + 16) f.x = -16;
-        if (f.x < -16) f.x = width + 16;
+        if (f.x > w + 14) f.x = -14;
+        if (f.x < -14) f.x = w + 14;
       }
-
-      requestAnimationFrame(renderSnow);
     }
 
-    renderSnow();
+    function renderAllSnow() {
+      outerCtx.clearRect(0, 0, outerW, outerH);
+      innerCtx.clearRect(0, 0, innerW, innerH);
+
+      stepFlakes(outerFlakes, outerW, outerH);
+      stepFlakes(innerFlakes, innerW, innerH);
+
+      for (let i = 0; i < outerFlakes.length; i++) {
+        drawSnowflake(outerCtx, outerFlakes[i]);
+      }
+      for (let i = 0; i < innerFlakes.length; i++) {
+        drawSnowflake(innerCtx, innerFlakes[i]);
+      }
+
+      requestAnimationFrame(renderAllSnow);
+    }
+
+    renderAllSnow();
   </script>
 </body>
 </html>

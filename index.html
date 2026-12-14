@@ -14,13 +14,11 @@
     --font-sans: 'Montserrat', 'Segoe UI', Roboto, Arial, sans-serif;
 
     --biciclos-verde: #1b8a2e;
-    --biciclos-verde-oscuro: #0b3d16;
+    --biciclos-verde-oscuro: #0c2e14;
     --biciclos-naranja: #f57c00;
-    --biciclos-naranja-brillo: #ff9e2c;
+    --biciclos-naranja-brillo: #ffab40;
     --rojo-gala: #9e0d1c;
     --rojo-oscuro: #2b0408;
-    --dorado: #e5b24c;
-    --dorado-brillo: #fff0bf;
     --crema: #fcfaf5;
   }
 
@@ -48,7 +46,7 @@
     top: 34px;
     right: 14px;
     z-index: 20;
-    background: rgba(20, 104, 35, 0.94);
+    background: #146823;
     color: #ffffff;
     border: 1.5px solid var(--biciclos-naranja);
     border-radius: 999px;
@@ -64,17 +62,17 @@
 
   .audio-btn:hover {
     transform: scale(1.04);
-    background: rgba(27, 138, 46, 0.98);
+    background: #1b8a2e;
   }
 
   .audio-btn.is-muted {
-    background: rgba(82, 86, 92, 0.94);
+    background: #52565c;
     color: #e5e7eb;
     border-color: rgba(209, 213, 219, 0.55);
   }
 
   .audio-btn.is-muted:hover {
-    background: rgba(98, 103, 110, 0.98);
+    background: #62676e;
   }
 
   /* Nieve exterior en pantalla completa */
@@ -134,7 +132,7 @@
   }
 
   .ho-bubble {
-    background: rgba(255, 250, 235, 0.96);
+    background: #fffaf0;
     color: #8f0a18;
     border: 1.5px solid var(--biciclos-naranja);
     border-radius: 14px 14px 14px 4px;
@@ -249,7 +247,7 @@
     z-index: 3;
     width: 100%;
     max-width: 520px;
-    background: linear-gradient(160deg, rgba(16, 86, 30, 0.96) 0%, rgba(46, 5, 10, 0.97) 54%, rgba(8, 44, 16, 0.98) 100%);
+    background: #103b19;
     border: 3px solid var(--biciclos-verde);
     border-radius: 24px;
     padding: 34px 26px 26px;
@@ -276,19 +274,19 @@
   @keyframes frameBrandShift {
     0% {
       border-color: #22a83a;
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 26px rgba(34, 168, 58, 0.45);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 24px rgba(34, 168, 58, 0.42);
     }
     33% {
       border-color: var(--biciclos-naranja);
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 28px rgba(245, 124, 0, 0.48);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 26px rgba(245, 124, 0, 0.45);
     }
     66% {
       border-color: #d62839;
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 26px rgba(214, 40, 57, 0.42);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 24px rgba(214, 40, 57, 0.4);
     }
     100% {
       border-color: #22a83a;
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 26px rgba(34, 168, 58, 0.45);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 24px rgba(34, 168, 58, 0.42);
     }
   }
 
@@ -307,14 +305,14 @@
   .warm-glow {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 50% 18%, rgba(245, 124, 0, 0.16) 0%, rgba(27, 138, 46, 0.08) 45%, transparent 72%);
+    background: radial-gradient(circle at 50% 16%, rgba(245, 124, 0, 0.14) 0%, transparent 68%);
     animation: warmGlowPulse 4.5s ease-in-out infinite;
     pointer-events: none;
     z-index: 1;
   }
 
   @keyframes warmGlowPulse {
-    0%, 100% { opacity: 0.68; }
+    0%, 100% { opacity: 0.65; }
     50% { opacity: 1; }
   }
 
@@ -325,8 +323,8 @@
 
   /* Logo Biciclos grande y destacado */
   .logo-container {
-    width: 315px;
-    height: 138px;
+    width: 360px;
+    height: 158px;
     margin: 0 auto 14px;
     display: flex;
     align-items: center;
@@ -374,15 +372,15 @@
   .title-bold-gold {
     font-family: var(--font-sans);
     font-weight: 800;
-    font-size: 1.78rem;
+    font-size: 1.8rem;
     line-height: 1.18;
     letter-spacing: 0.8px;
     text-transform: uppercase;
     margin-bottom: 10px;
     color: var(--biciclos-naranja-brillo);
     text-shadow:
-      0 2px 0 rgba(0, 0, 0, 0.85),
-      0 0 14px rgba(245, 124, 0, 0.55);
+      0 2px 0 rgba(0, 0, 0, 0.88),
+      0 0 14px rgba(245, 124, 0, 0.5);
     animation: boldTitleGlow 3.2s ease-in-out infinite;
   }
 
@@ -390,22 +388,15 @@
     0%, 100% {
       color: var(--biciclos-naranja-brillo);
       text-shadow:
-        0 2px 0 rgba(0, 0, 0, 0.85),
-        0 0 12px rgba(245, 124, 0, 0.45);
+        0 2px 0 rgba(0, 0, 0, 0.88),
+        0 0 12px rgba(245, 124, 0, 0.42);
     }
     50% {
-      color: #ffe0a3;
+      color: #ffd180;
       text-shadow:
-        0 2px 0 rgba(0, 0, 0, 0.85),
-        0 0 20px rgba(245, 124, 0, 0.8);
+        0 2px 0 rgba(0, 0, 0, 0.88),
+        0 0 18px rgba(245, 124, 0, 0.72);
     }
-  }
-
-  .gold-lit {
-    color: var(--dorado-brillo);
-    text-shadow:
-      0 1px 4px rgba(0, 0, 0, 0.75),
-      0 0 12px rgba(245, 124, 0, 0.38);
   }
 
   .team-subtitle {
@@ -415,20 +406,19 @@
     letter-spacing: 3px;
     text-transform: uppercase;
     color: #ffffff;
-    background: rgba(27, 138, 46, 0.42);
-    border: 1px solid rgba(34, 168, 58, 0.65);
+    background: #1b8a2e;
+    border: 1.5px solid var(--biciclos-naranja);
     border-radius: 999px;
     display: inline-block;
-    padding: 4px 16px;
+    padding: 5px 18px;
     margin-bottom: 10px;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
   }
 
   .highlight-word {
     color: var(--biciclos-naranja-brillo);
     font-weight: 700;
     font-style: normal;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
   }
 
   .year-pill {
@@ -437,7 +427,8 @@
     font-size: 1.25rem;
     font-weight: 700;
     letter-spacing: 4px;
-    background: linear-gradient(90deg, rgba(20, 104, 35, 0.92), rgba(166, 13, 30, 0.92));
+    background: #8f0b19;
+    color: #ffffff;
     border: 1.5px solid var(--biciclos-naranja);
     padding: 5px 22px;
     border-radius: 8px;
@@ -450,25 +441,24 @@
     50% { transform: scale3d(1.025, 1.025, 1); }
   }
 
-  /* Mensaje de agradecimiento elegante */
+  /* Mensaje de agradecimiento de un solo tono y alto contraste */
   .message-main {
     font-family: var(--font-serif);
     font-style: italic;
     font-size: 1.22rem;
     font-weight: 600;
     line-height: 1.58;
-    color: #fffaf0;
+    color: #ffffff;
     margin-bottom: 18px;
-    padding: 12px 14px;
-    background: rgba(27, 138, 46, 0.14);
+    padding: 13px 15px;
+    background: #0a2610;
     border-radius: 12px;
-    border: 1px solid rgba(245, 124, 0, 0.36);
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    border: 1.5px solid rgba(245, 124, 0, 0.55);
   }
 
   .verse-box {
-    background: rgba(8, 38, 15, 0.82);
-    border: 1px solid rgba(34, 168, 58, 0.62);
+    background: #081e0d;
+    border: 1.5px solid #22a83a;
     border-radius: 12px;
     padding: 14px 16px;
     margin-bottom: 22px;
@@ -477,8 +467,9 @@
   .verse-text {
     font-family: var(--font-serif);
     font-style: italic;
-    font-size: 1.06rem;
+    font-size: 1.08rem;
     line-height: 1.55;
+    color: #ffffff;
     margin-bottom: 6px;
   }
 
@@ -486,13 +477,13 @@
     display: block;
     font-family: var(--font-serif);
     font-style: italic;
-    font-size: 0.98rem;
+    font-size: 1rem;
     font-weight: 700;
     letter-spacing: 0.8px;
     color: var(--biciclos-naranja-brillo);
   }
 
-  /* Rectángulos separados: etiqueta arriba y dato abajo */
+  /* Rectángulos de un solo tono: etiqueta arriba y dato abajo */
   .info-grid {
     display: flex;
     flex-direction: column;
@@ -501,8 +492,8 @@
   }
 
   .info-rect {
-    background: linear-gradient(135deg, rgba(16, 86, 30, 0.9) 0%, rgba(64, 5, 12, 0.9) 100%);
-    border: 1.5px solid rgba(245, 124, 0, 0.65);
+    background: var(--biciclos-verde-oscuro);
+    border: 1.5px solid var(--biciclos-naranja);
     border-radius: 12px;
     padding: 13px 16px;
     display: flex;
@@ -511,17 +502,18 @@
     justify-content: center;
     gap: 4px;
     box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
-    transition: transform 0.25s ease, border-color 0.25s ease;
+    transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
   }
 
   .info-rect:hover {
     transform: translate3d(0, -2px, 0);
+    background: #103c1a;
     border-color: var(--biciclos-naranja-brillo);
   }
 
   .info-label {
     font-family: var(--font-sans);
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     text-transform: uppercase;
     letter-spacing: 2.8px;
     font-weight: 800;
@@ -530,7 +522,7 @@
 
   .info-value {
     font-family: var(--font-serif);
-    font-size: 1.25rem;
+    font-size: 1.28rem;
     font-weight: 700;
     color: #ffffff;
     letter-spacing: 0.4px;
@@ -584,7 +576,7 @@
     transform: translateX(-50%);
     width: 6px;
     height: calc(100% + 7px);
-    background: linear-gradient(90deg, #c96800, var(--biciclos-naranja-brillo) 45%, #d97706);
+    background: var(--biciclos-naranja);
     z-index: 3;
   }
 
@@ -595,7 +587,7 @@
     transform: translateY(-50%);
     width: 100%;
     height: 6px;
-    background: linear-gradient(180deg, #c96800, var(--biciclos-naranja-brillo) 45%, #d97706);
+    background: var(--biciclos-naranja);
     z-index: 2;
   }
 
@@ -607,7 +599,7 @@
     width: 18px;
     height: 7px;
     border-radius: 50%;
-    background: radial-gradient(circle, #ffe4b0, var(--biciclos-naranja));
+    background: var(--biciclos-naranja-brillo);
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
     z-index: 4;
   }
@@ -615,64 +607,63 @@
   .gift-box-red {
     width: 38px;
     height: 34px;
-    background: linear-gradient(115deg, #c9182b 0%, #8f0b19 65%, #5c040e 100%);
+    background: #b51224;
   }
 
   .gift-box-red .lid {
-    background: linear-gradient(115deg, #df2337 0%, #9e0e1e 70%, #690510 100%);
+    background: #cf172c;
   }
 
   .gift-box-green {
     width: 46px;
     height: 42px;
-    background: linear-gradient(115deg, var(--biciclos-verde) 0%, #115e1e 65%, #072e0e 100%);
+    background: var(--biciclos-verde);
   }
 
   .gift-box-green .lid {
-    background: linear-gradient(115deg, #22a83a 0%, #157325 70%, #093811 100%);
+    background: #22a83a;
   }
 
   .gift-box-crimson {
     width: 36px;
     height: 32px;
-    background: linear-gradient(115deg, #a41323 0%, #6e0814 65%, #42030a 100%);
+    background: #8c0c1a;
   }
 
   .gift-box-crimson .lid {
-    background: linear-gradient(115deg, #b9192b 0%, #7d0a17 70%, #4d040c 100%);
+    background: #a61020;
   }
 
-  /* Firma institucional de la empresa + crédito de autoría */
+  /* Firma institucional de la empresa + área y nombre */
   .footer-company {
     margin-top: 12px;
     padding-top: 12px;
-    border-top: 1px solid rgba(245, 124, 0, 0.42);
+    border-top: 1.5px solid rgba(245, 124, 0, 0.55);
     font-family: var(--font-sans);
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     font-weight: 800;
     letter-spacing: 2px;
     text-transform: uppercase;
     color: #ffffff;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
   }
 
   .footer-company .tagline {
     display: block;
-    margin-top: 2px;
-    font-size: 0.64rem;
-    font-weight: 600;
+    margin-top: 3px;
+    font-size: 0.65rem;
+    font-weight: 700;
     letter-spacing: 2.2px;
     color: var(--biciclos-naranja-brillo);
   }
 
   .footer-company .author-credit {
     display: block;
-    margin-top: 5px;
-    font-size: 0.62rem;
+    margin-top: 6px;
+    font-size: 0.66rem;
     font-weight: 600;
-    letter-spacing: 1.4px;
+    letter-spacing: 1px;
     text-transform: none;
-    color: rgba(252, 250, 245, 0.85);
+    color: #f3f4f6;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -689,12 +680,12 @@
   }
 
   @media (max-width: 440px) {
-    .logo-container { width: 275px; height: 120px; }
-    .title-bold-gold { font-size: 1.42rem; letter-spacing: 0.5px; }
+    .logo-container { width: 305px; height: 134px; }
+    .title-bold-gold { font-size: 1.45rem; letter-spacing: 0.5px; }
     .team-subtitle { font-size: 0.9rem; letter-spacing: 2.2px; }
     .card { padding: 28px 18px 22px; }
     .message-main { font-size: 1.08rem; }
-    .info-value { font-size: 1.12rem; }
+    .info-value { font-size: 1.14rem; }
     .santa-img { width: 92px; }
   }
 </style>
@@ -748,20 +739,20 @@
 
       <h1 class="title-bold-gold anim-block d1">INVITACIÓN CENA NAVIDEÑA</h1>
       <div class="team-subtitle anim-block d1">EQUIPO BICICLOS</div>
-      <div class="year-pill gold-lit anim-block d2">2026-2027</div>
+      <div class="year-pill anim-block d2">2026-2027</div>
 
       <p class="message-main anim-block d3">
         Agradecemos todo lo vivido en el <span class="highlight-word">2026</span> y queremos empezar el <span class="highlight-word">2027</span> rodeados de quienes más queremos. ¡Te invitamos a ser parte de <span class="highlight-word">Nuestra Cena Fin de año</span> y compartir este momento con nosotros!
       </p>
 
       <div class="verse-box anim-block d4">
-        <p class="verse-text gold-lit">
+        <p class="verse-text">
           «No os acordéis de las cosas pasadas, ni traigáis a memoria las cosas antiguas. He aquí que yo hago <span class="highlight-word">cosa nuevas</span>, para cada uno de ustedes»
         </p>
         <span class="verse-cite-bottom">(Isaías 43:18-19)</span>
       </div>
 
-      <!-- Rectángulos separados: etiqueta arriba y dato abajo -->
+      <!-- Rectángulos de un solo tono: etiqueta arriba y dato abajo -->
       <div class="info-grid anim-block d5">
         <div class="info-rect">
           <span class="info-label">Lugar</span>
@@ -803,11 +794,11 @@
         </div>
       </div>
 
-      <!-- Firma institucional de la empresa con tu crédito -->
+      <!-- Firma institucional de la empresa con tu área y nombre -->
       <footer class="footer-company">
         BICICLOS
         <span class="tagline">TU MUNDO EN FERRETERÍA</span>
-        <span class="author-credit">Creado por Melendez</span>
+        <span class="author-credit">Diseño y Publicidad · Melendez</span>
       </footer>
     </div>
   </main>

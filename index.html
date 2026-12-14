@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cena Navideña 2026 - 2027 | Biciclos</title>
+<title>Invitación Cena Navideña 2026-2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Montserrat:wght@300;400;600;700&family=Satisfy&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -75,11 +75,11 @@
     z-index: 2;
   }
 
-  /* Santa volador con "Ho, ho, ho!" */
+  /* Santa volador usando Santa.png */
   .santa-flight {
     position: fixed;
-    top: 16%;
-    left: -240px;
+    top: 15%;
+    left: -260px;
     z-index: 4;
     pointer-events: none;
     display: flex;
@@ -110,7 +110,7 @@
       opacity: 1;
     }
     100% {
-      transform: translateX(calc(100vw + 240px)) translateY(0);
+      transform: translateX(calc(100vw + 260px)) translateY(0);
       opacity: 0;
     }
   }
@@ -135,10 +135,17 @@
     50% { transform: translateY(-3px); }
   }
 
-  .santa-svg {
-    width: 82px;
-    height: 46px;
-    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+  .santa-img {
+    width: 112px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65));
+    animation: santaTilt 2.2s ease-in-out infinite;
+  }
+
+  @keyframes santaTilt {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2.5deg); }
   }
 
   /* Guirnalda superior de luces navideñas */
@@ -377,28 +384,19 @@
     text-shadow: 0 0 10px rgba(242, 196, 100, 0.45);
   }
 
-  .kicker {
-    font-family: var(--font-sans);
-    font-size: 0.72rem;
-    letter-spacing: 3.5px;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-    font-weight: 700;
-  }
-
   .title-main {
     font-family: var(--font-serif);
     font-style: italic;
-    font-size: 2.85rem;
+    font-size: 2.35rem;
     font-weight: 700;
-    line-height: 1.08;
+    line-height: 1.15;
     margin-bottom: 8px;
   }
 
   .year-pill {
     display: inline-block;
     font-family: var(--font-serif);
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     font-weight: 700;
     letter-spacing: 4px;
     background: linear-gradient(90deg, rgba(9, 54, 31, 0.9), rgba(166, 13, 30, 0.9));
@@ -436,16 +434,6 @@
     font-style: italic;
     font-size: 1.04rem;
     line-height: 1.55;
-    margin-bottom: 6px;
-  }
-
-  .verse-ref {
-    display: block;
-    font-family: var(--font-sans);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
   }
 
   /* Rectángulos separados: etiqueta arriba y dato abajo */
@@ -597,7 +585,7 @@
     background: linear-gradient(115deg, #b9192b 0%, #7d0a17 70%, #4d040c 100%);
   }
 
-  /* Firma final en caligrafía cursiva refinada */
+  /* Firma final en caligrafía cursiva elegante */
   .footer-signature {
     margin-top: 10px;
     padding-top: 12px;
@@ -614,23 +602,23 @@
   }
 
   @media (max-width: 440px) {
-    .title-main { font-size: 2.3rem; }
+    .title-main { font-size: 1.9rem; }
     .card { padding: 28px 18px 22px; }
     .info-value { font-size: 1.12rem; }
     .footer-signature { font-size: 1.38rem; }
     .footer-signature span { font-size: 1.52rem; }
-    .santa-svg { width: 68px; height: 38px; }
+    .santa-img { width: 92px; }
   }
 </style>
 </head>
 <body>
 
-  <!-- Audio navideño (navidad.mp3 junto a index.html) -->
+  <!-- Audio navideño al 30% de volumen -->
   <audio id="bg-music" src="navidad.mp3" loop preload="auto" autoplay playsinline></audio>
 
   <!-- Botón de audio -->
   <button id="audio-toggle" class="audio-btn" type="button" aria-label="Controlar música navideña">
-    Música: Activada
+    Música: 30%
   </button>
 
   <!-- Guirnalda superior de luces navideñas -->
@@ -649,29 +637,10 @@
     <div class="bulb green"></div>
   </div>
 
-  <!-- Santa volador diciendo Ho, ho, ho! -->
+  <!-- Santa volador usando Santa.png -->
   <div class="santa-flight" aria-hidden="true">
     <div class="ho-bubble">¡Ho, ho, ho!</div>
-    <svg class="santa-svg" viewBox="0 0 120 66" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Trineo rojo y dorado -->
-      <path d="M16 42H68C75 42 80 37 82 31H74C72 34 69 36 65 36H22C18 36 15 33 14 29H8C9 37 12 42 16 42Z" fill="#c81024"/>
-      <path d="M12 46H78C82 46 85 43 86 40H82C81 42 79 43 76 43H12V46Z" fill="#f2c464"/>
-      <!-- Santa -->
-      <circle cx="44" cy="24" r="7" fill="#fcd5b5"/>
-      <path d="M36 22C37 14 48 13 53 19L48 22L36 22Z" fill="#d61c2f"/>
-      <circle cx="53" cy="19" r="3" fill="#ffffff"/>
-      <rect x="37" y="21" width="14" height="3.5" rx="1.5" fill="#ffffff"/>
-      <path d="M38 26C38 32 49 32 50 26H38Z" fill="#ffffff"/>
-      <path d="M35 31H53L55 37H34L35 31Z" fill="#c81024"/>
-      <!-- Reno al frente -->
-      <ellipse cx="99" cy="33" rx="9" ry="5.5" fill="#8b5a2b"/>
-      <circle cx="107" cy="27" r="4.5" fill="#8b5a2b"/>
-      <circle cx="111.5" cy="27" r="1.8" fill="#e11d2e"/>
-      <path d="M106 23L104 17M106 19L102 18M108 23L110 17M108 19L112 18" stroke="#f2c464" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M93 38L91 44M97 38L97 44M103 38L105 44" stroke="#6e441e" stroke-width="2" stroke-linecap="round"/>
-      <!-- Rienda -->
-      <line x1="80" y1="35" x2="92" y2="31" stroke="#f2c464" stroke-width="1.2"/>
-    </svg>
+    <img class="santa-img" src="Santa.png" alt="Santa Claus">
   </div>
 
   <!-- Copos de nieve por fuera de la tarjeta -->
@@ -689,9 +658,8 @@
         <img src="logo-biciclos.png" alt="Logo Biciclos">
       </div>
 
-      <p class="kicker gold-lit anim-block d1">Invitación Especial</p>
-      <h1 class="title-main gold-lit anim-block d2">Cena Navideña</h1>
-      <div class="year-pill gold-lit anim-block d2">2026 - 2027</div>
+      <h1 class="title-main gold-lit anim-block d1">invitación cena navideña</h1>
+      <div class="year-pill gold-lit anim-block d2">2026-2027</div>
 
       <p class="message-main anim-block d3">
         Agradecemos todo lo vivido en el <span class="highlight-word">2026</span> y queremos empezar el <span class="highlight-word">2027</span> rodeados de quienes más queremos. ¡Te invitamos a ser parte de <span class="highlight-word">Nuestra Cena Fin de año</span> y compartir este momento con nosotros!
@@ -699,9 +667,8 @@
 
       <div class="verse-box anim-block d4">
         <p class="verse-text gold-lit">
-          «No os acordéis de las cosas pasadas, ni traigáis a memoria las cosas antiguas. He aquí que yo hago <span class="highlight-word">cosa nuevas</span>, para cada uno de ustedes»
+          «No os acordéis de las cosas pasadas, ni traigáis a memoria las cosas antiguas. He aquí que yo hago <span class="highlight-word">cosa nuevas</span>, para cada uno de ustedes» (Isaías 43:18-19).
         </p>
-        <span class="verse-ref gold-lit">(Isaías 43:18-19)</span>
       </div>
 
       <!-- Rectángulos separados: etiqueta arriba y dato abajo -->
@@ -712,13 +679,13 @@
         </div>
 
         <div class="info-rect">
-          <span class="info-label gold-lit">Día</span>
-          <span class="info-value">30 de Diciembre, 2026</span>
+          <span class="info-label gold-lit">Dia</span>
+          <span class="info-value">20 diciembre 2026</span>
         </div>
 
         <div class="info-rect">
           <span class="info-label gold-lit">Hora</span>
-          <span class="info-value">6:30 PM</span>
+          <span class="info-value">6:30pm</span>
         </div>
       </div>
 
@@ -754,14 +721,17 @@
   </main>
 
   <script>
-    // --- Audio: reproducir al abrir y detener al cerrar ---
+    // --- Audio al 30% de volumen: reproducir al abrir y detener al cerrar ---
     const bgMusic = document.getElementById('bg-music');
     const audioBtn = document.getElementById('audio-toggle');
+    const MUSIC_VOLUME = 0.3;
     let userMuted = false;
+
+    bgMusic.volume = MUSIC_VOLUME;
 
     function updateAudioLabel() {
       if (!bgMusic.paused) {
-        audioBtn.textContent = 'Música: Sonando';
+        audioBtn.textContent = 'Música: 30%';
       } else {
         audioBtn.textContent = userMuted ? 'Música: Pausada' : 'Toca para sonido';
       }
@@ -769,6 +739,7 @@
 
     async function tryPlayMusic() {
       if (userMuted) return;
+      bgMusic.volume = MUSIC_VOLUME;
       try {
         await bgMusic.play();
         updateAudioLabel();

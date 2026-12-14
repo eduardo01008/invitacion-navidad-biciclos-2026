@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cena Navideña 2026 - 2027</title>
+<style>
+  :root {
+    --rojo-brillante: #d9162a;
+    --rojo-profundo: #5c040d;
+    --verde-pino: #0e4d2d;
+    --verde-esmeralda: #198754;
+    --naranja-biciclos: #f97316;
+    --dorado: #f6c96b;
+    --dorado-claro: #fff0bd;
+    --crema: #fffdf7;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #8c0a18 0%, #310409 48%, #072214 100%);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: var(--crema);
+    overflow-x: hidden;
+    padding: 20px;
+  }
+
+  /* Canvas de nieve continua */
+  #snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Guirnalda superior de luces navideñas */
+  .lights-wire {
+    position: fixed;
+    top: -4px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 3;
+    pointer-events: none;
+    padding: 0 8px;
+  }
+
+  .bulb {
+    position: relative;
+    width: 14px;
+    height: 22px;
+    border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+    margin-top: 8px;
+    will-change: opacity, transform;
+  }
+
+  .bulb::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 3px;
+    width: 8px;
+    height: 7px;
+    background: #1f2937;
+    border-radius: 2px;
+  }
+
+  .bulb.red {
+    background: #ff2e43;
+    box-shadow: 0 0 14px #ff2e43, 0 0 28px rgba(255, 46, 67, 0.7);
+    animation: blinkRed 1.7s infinite ease-in-out;
+  }
+
+  .bulb.gold {
+    background: #ffd45e;
+    box-shadow: 0 0 14px #ffd45e, 0 0 28px rgba(255, 212, 94, 0.7);
+    animation: blinkGold 2.1s infinite ease-in-out;
+  }
+
+  .bulb.green {
+    background: #25e870;
+    box-shadow: 0 0 14px #25e870, 0 0 28px rgba(37, 232, 112, 0.7);
+    animation: blinkGreen 1.9s infinite ease-in-out;
+  }
+
+  @keyframes blinkRed {
+    0%, 100% { opacity: 1; transform: scale(1.06); }
+    50% { opacity: 0.22; transform: scale(0.94); }
+  }
+
+  @keyframes blinkGold {
+    0%, 100% { opacity: 0.25; transform: scale(0.94); }
+    50% { opacity: 1; transform: scale(1.08); }
+  }
+
+  @keyframes blinkGreen {
+    0%, 100% { opacity: 0.95; transform: scale(1.05); }
+    45% { opacity: 0.2; transform: scale(0.94); }
+  }
+
+  /* Tarjeta principal */
+  .card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 480px;
+    background: linear-gradient(155deg, rgba(155, 12, 26, 0.94) 0%, rgba(76, 5, 13, 0.96) 55%, rgba(11, 59, 35, 0.96) 100%);
+    border: 2px solid var(--dorado);
+    border-radius: 24px;
+    padding: 34px 26px 24px;
+    text-align: center;
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.65),
+      0 0 35px rgba(246, 201, 107, 0.26),
+      inset 0 0 22px rgba(255, 224, 150, 0.14);
+    animation: cardEntrance 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    overflow: hidden;
+  }
+
+  @keyframes cardEntrance {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* Iluminación cálida ambiental */
+  .ambient-glow {
+    position: absolute;
+    top: -35%;
+    left: -35%;
+    width: 170%;
+    height: 170%;
+    background: radial-gradient(circle, rgba(255, 220, 130, 0.16) 0%, transparent 62%);
+    animation: pulseGlow 4.5s infinite alternate ease-in-out;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  @keyframes pulseGlow {
+    0% { opacity: 0.55; transform: scale(0.96); }
+    100% { opacity: 1; transform: scale(1.04); }
+  }
+
+  .card-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Logo PNG sin fondo */
+  .logo-container {
+    width: 210px;
+    height: 92px;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    animation: floatLogo 3.4s infinite ease-in-out;
+    will-change: transform;
+  }
+
+  .logo-container img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+  }
+
+  @keyframes floatLogo {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  /* Animaciones escalonadas para textos */
+  .reveal-text {
+    opacity: 0;
+    animation: textSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform, opacity;
+  }
+
+  .delay-1 { animation-delay: 0.15s; }
+  .delay-2 { animation-delay: 0.30s; }
+  .delay-3 { animation-delay: 0.45s; }
+  .delay-4 { animation-delay: 0.60s; }
+  .delay-5 { animation-delay: 0.75s; }
+
+  @keyframes textSlideUp {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .subtitle-top {
+    font-size: 0.76rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--dorado-claro);
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+
+  /* Título principal con destello dorado animado */
+  .title-main {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 2.65rem;
+    font-weight: 700;
+    line-height: 1.12;
+    margin-bottom: 8px;
+    background: linear-gradient(
+      110deg,
+      #f6c96b 0%,
+      #fff8dc 25%,
+      #f97316 50%,
+      #fff8dc 75%,
+      #f6c96b 100%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation:
+      textSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both,
+      shimmerGold 4s linear infinite;
+    will-change: background-position, transform, opacity;
+  }
+
+  @keyframes shimmerGold {
+    0% { background-position: 0% center; }
+    100% { background-position: 220% center; }
+  }
+
+  /* Badge del año con pulso suave */
+  .year-badge {
+    display: inline-block;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #ffffff;
+    background: linear-gradient(90deg, var(--verde-pino), var(--rojo-brillante), var(--verde-pino));
+    border: 1px solid var(--dorado);
+    padding: 6px 22px;
+    border-radius: 50px;
+    margin: 6px 0 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.38);
+    animation:
+      textSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both,
+      badgePulse 2.8s ease-in-out 1.1s infinite;
+    will-change: transform, opacity;
+  }
+
+  @keyframes badgePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.035); }
+  }
+
+  .message {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: #fbf4e8;
+    margin-bottom: 22px;
+    padding: 0 6px;
+    font-weight: 400;
+  }
+
+  /* Caja de datos del evento */
+  .details-box {
+    background: rgba(8, 28, 17, 0.72);
+    border: 1px solid rgba(246, 201, 107, 0.5);
+    border-radius: 16px;
+    padding: 18px 16px;
+    margin-bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.4);
+  }
+
+  .detail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .detail-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--dorado);
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  .detail-value {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.4px;
+    text-shadow: 0 0 10px rgba(255, 240, 189, 0.25);
+  }
+
+  .divider {
+    width: 65%;
+    height: 1px;
+    margin: 0 auto;
+    background: linear-gradient(90deg, transparent, rgba(246, 201, 107, 0.55), transparent);
+  }
+
+  /* Regalos navideños en rojo, verde y dorado */
+  .gifts-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 16px;
+    margin: 8px 0 16px;
+  }
+
+  .gift {
+    position: relative;
+    border-radius: 5px;
+    box-shadow: 0 7px 15px rgba(0, 0, 0, 0.48);
+    animation: floatGift 2.8s infinite ease-in-out;
+    will-change: transform;
+  }
+
+  .gift-1 {
+    width: 36px;
+    height: 32px;
+    background: linear-gradient(135deg, #e11d32, #850714);
+    border: 1px solid #ff8592;
+    animation-delay: 0s;
+  }
+
+  .gift-2 {
+    width: 44px;
+    height: 40px;
+    background: linear-gradient(135deg, #169c4c, #084722);
+    border: 1px solid #5ee896;
+    animation-delay: 0.35s;
+  }
+
+  .gift-3 {
+    width: 34px;
+    height: 30px;
+    background: linear-gradient(135deg, #ea580c, #9a3412);
+    border: 1px solid #fdba74;
+    animation-delay: 0.7s;
+  }
+
+  .gift::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 100%;
+    background: var(--dorado);
+  }
+
+  .gift::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 100%;
+    height: 6px;
+    background: var(--dorado);
+  }
+
+  .bow {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 8px;
+    border: 2px solid var(--dorado-claro);
+    border-radius: 50%;
+    background: var(--dorado);
+  }
+
+  @keyframes floatGift {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  /* Firma final */
+  .footer-credit {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(246, 201, 107, 0.25);
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    color: rgba(255, 248, 231, 0.8);
+    text-transform: uppercase;
+  }
+
+  .footer-credit span {
+    color: var(--dorado);
+    font-weight: 700;
+  }
+
+  @media (max-width: 420px) {
+    .title-main { font-size: 2.15rem; }
+    .card { padding: 28px 18px 22px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Luces de Navidad superiores -->
+  <div class="lights-wire" aria-hidden="true">
+    <div class="bulb red"></div>
+    <div class="bulb gold"></div>
+    <div class="bulb green"></div>
+    <div class="bulb red"></div>
+    <div class="bulb gold"></div>
+    <div class="bulb green"></div>
+    <div class="bulb red"></div>
+    <div class="bulb gold"></div>
+    <div class="bulb green"></div>
+    <div class="bulb red"></div>
+    <div class="bulb gold"></div>
+    <div class="bulb green"></div>
+  </div>
+
+  <!-- Nieve continua -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Tarjeta Principal -->
+  <main class="card">
+    <div class="ambient-glow"></div>
+
+    <div class="card-content">
+      <!-- Logo en PNG sin fondo -->
+      <div class="logo-container">
+        <img src="logo-biciclos.png" alt="Logo Biciclos">
+      </div>
+
+      <p class="subtitle-top reveal-text delay-1">Te invitamos a celebrar nuestra</p>
+      <h1 class="title-main">Cena Navideña</h1>
+      <div class="year-badge">2026 - 2027</div>
+
+      <p class="message reveal-text delay-2">
+        Compartamos juntos una noche especial llena de alegría, gratitud y espíritu navideño para celebrar esta temporada en familia.
+      </p>
+
+      <div class="details-box reveal-text delay-3">
+        <div class="detail-item">
+          <span class="detail-label">Lugar</span>
+          <span class="detail-value">Hotel Casa Nery</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="detail-item">
+          <span class="detail-label">Día</span>
+          <span class="detail-value">20 de Diciembre, 2026</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="detail-item">
+          <span class="detail-label">Hora</span>
+          <span class="detail-value">6:30 PM</span>
+        </div>
+      </div>
+
+      <!-- Regalos de Navidad -->
+      <div class="gifts-row reveal-text delay-4" aria-hidden="true">
+        <div class="gift gift-1"><div class="bow"></div></div>
+        <div class="gift gift-2"><div class="bow"></div></div>
+        <div class="gift gift-3"><div class="bow"></div></div>
+      </div>
+
+      <!-- Firma final -->
+      <footer class="footer-credit reveal-text delay-5">
+        creator By <span>Melendez</span>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d', { alpha: true });
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }, { passive: true });
+
+    const flakeCount = Math.min(80, Math.floor(width / 13));
+    const flakes = Array.from({ length: flakeCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 3 + 1.2,
+      speedY: Math.random() * 1.1 + 0.45,
+      speedX: Math.random() * 0.6 - 0.3,
+      opacity: Math.random() * 0.65 + 0.3
+    }));
+
+    function animateSnow() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${f.opacity})`;
+        ctx.fill();
+
+        f.y += f.speedY;
+        f.x += f.speedX + Math.sin(f.y * 0.015) * 0.25;
+
+        if (f.y > height + 5) {
+          f.y = -5;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width + 5) f.x = -5;
+        if (f.x < -5) f.x = width + 5;
+      }
+
+      requestAnimationFrame(animateSnow);
+    }
+
+    animateSnow();
+  </script>
+</body>
+</html>

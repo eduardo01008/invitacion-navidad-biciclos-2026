@@ -41,15 +41,15 @@
     padding: 32px 16px;
   }
 
-  /* Botón discreto de audio */
+  /* Botón discreto de audio (verde sonando, gris al pausar) */
   .audio-btn {
     position: fixed;
     top: 34px;
     right: 14px;
     z-index: 20;
-    background: rgba(9, 40, 23, 0.9);
+    background: rgba(9, 40, 23, 0.92);
     color: var(--dorado-brillo);
-    border: 1px solid rgba(242, 196, 100, 0.7);
+    border: 1px solid rgba(242, 196, 100, 0.72);
     border-radius: 999px;
     padding: 6px 13px;
     font-family: var(--font-sans);
@@ -57,12 +57,22 @@
     font-weight: 600;
     cursor: pointer;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    transition: transform 0.2s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
   }
 
   .audio-btn:hover {
     transform: scale(1.04);
-    background: rgba(17, 68, 40, 0.95);
+    background: rgba(17, 68, 40, 0.96);
+  }
+
+  .audio-btn.is-muted {
+    background: rgba(75, 80, 86, 0.9);
+    color: #e5e7eb;
+    border-color: rgba(209, 213, 219, 0.55);
+  }
+
+  .audio-btn.is-muted:hover {
+    background: rgba(92, 98, 105, 0.96);
   }
 
   /* Nieve exterior en pantalla completa */
@@ -659,7 +669,7 @@
   <audio id="bg-music" src="navidad.mp3" loop preload="auto" autoplay playsinline></audio>
 
   <!-- Botón de audio -->
-  <button id="audio-toggle" class="audio-btn" type="button" aria-label="Controlar música navideña">
+  <button id="audio-toggle" class="audio-btn is-muted" type="button" aria-label="Controlar música navideña">
     Música
   </button>
 
@@ -764,7 +774,7 @@
   </main>
 
   <script>
-    // --- Audio al 30% de volumen: reproducir al abrir y detener al cerrar ---
+    // --- Audio al 30% de volumen: verde al sonar, gris al pausar ---
     const bgMusic = document.getElementById('bg-music');
     const audioBtn = document.getElementById('audio-toggle');
     const MUSIC_VOLUME = 0.3;
@@ -772,20 +782,33 @@
 
     bgMusic.volume = MUSIC_VOLUME;
 
+    function syncAudioButtonColor() {
+      const isPlaying = !bgMusic.paused && !bgMusic.muted;
+      audioBtn.classList.toggle('is-muted', !isPlaying);
+    }
+
     async function tryPlayMusic() {
-      if (userMuted) return;
+      if (userMuted) {
+        syncAudioButtonColor();
+        return;
+      }
       bgMusic.volume = MUSIC_VOLUME;
       try {
         await bgMusic.play();
       } catch (err) {
         // Espera interacción del usuario si el navegador bloquea el autoplay
       }
+      syncAudioButtonColor();
     }
 
     function stopMusic() {
       bgMusic.pause();
       bgMusic.currentTime = 0;
+      syncAudioButtonColor();
     }
+
+    bgMusic.addEventListener('play', syncAudioButtonColor);
+    bgMusic.addEventListener('pause', syncAudioButtonColor);
 
     window.addEventListener('DOMContentLoaded', tryPlayMusic);
     window.addEventListener('load', tryPlayMusic);
@@ -806,6 +829,7 @@
       } else {
         userMuted = true;
         bgMusic.pause();
+        syncAudioButtonColor();
       }
     });
 
@@ -814,6 +838,7 @@
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         bgMusic.pause();
+        syncAudioButtonColor();
       } else if (!userMuted) {
         tryPlayMusic();
       }
@@ -919,8 +944,6 @@
       }
     }
 
-    let rafId = null;
-
     function renderAllSnow() {
       if (!document.hidden) {
         outerCtx.clearRect(0, 0, outerW, outerH);
@@ -936,10 +959,10 @@
           drawSpriteFlake(innerCtx, innerFlakes[i]);
         }
       }
-      rafId = requestAnimationFrame(renderAllSnow);
+      requestAnimationFrame(renderAllSnow);
     }
 
-    rafId = requestAnimationFrame(renderAllSnow);
+    requestAnimationFrame(renderAllSnow);
   </script>
 </body>
 </html>

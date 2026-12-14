@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>invitación cena navideña 2026-2027</title>
+<title>INVITACIÓN CENA NAVIDEÑA 2026-2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600;1,700&family=Montserrat:wght@300;400;600;700&family=Satisfy&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -73,6 +73,7 @@
     height: 100%;
     pointer-events: none;
     z-index: 2;
+    contain: strict;
   }
 
   /* Santa volador usando Santa.png cada 20s */
@@ -92,30 +93,30 @@
 
   @keyframes flySanta {
     0% {
-      transform: translateX(0) translateY(0);
+      transform: translate3d(0, 0, 0);
       opacity: 0;
     }
     2% {
       opacity: 1;
     }
     10% {
-      transform: translateX(25vw) translateY(-12px);
+      transform: translate3d(25vw, -12px, 0);
       opacity: 1;
     }
     20% {
-      transform: translateX(52vw) translateY(9px);
+      transform: translate3d(52vw, 9px, 0);
       opacity: 1;
     }
     30% {
-      transform: translateX(82vw) translateY(-9px);
+      transform: translate3d(82vw, -9px, 0);
       opacity: 1;
     }
     34% {
-      transform: translateX(calc(100vw + 260px)) translateY(0);
+      transform: translate3d(calc(100vw + 260px), 0, 0);
       opacity: 0;
     }
     100% {
-      transform: translateX(calc(100vw + 260px)) translateY(0);
+      transform: translate3d(calc(100vw + 260px), 0, 0);
       opacity: 0;
     }
   }
@@ -136,8 +137,8 @@
   }
 
   @keyframes bobBubble {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-3px); }
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -3px, 0); }
   }
 
   .santa-img {
@@ -216,18 +217,18 @@
   }
 
   @keyframes bulbRed {
-    0%, 100% { opacity: 1; transform: scale(1.04); }
-    50% { opacity: 0.28; transform: scale(0.96); }
+    0%, 100% { opacity: 1; transform: scale3d(1.04, 1.04, 1); }
+    50% { opacity: 0.28; transform: scale3d(0.96, 0.96, 1); }
   }
 
   @keyframes bulbGold {
-    0%, 100% { opacity: 0.28; transform: scale(0.96); }
-    50% { opacity: 1; transform: scale(1.05); }
+    0%, 100% { opacity: 0.28; transform: scale3d(0.96, 0.96, 1); }
+    50% { opacity: 1; transform: scale3d(1.05, 1.05, 1); }
   }
 
   @keyframes bulbGreen {
-    0%, 100% { opacity: 0.96; transform: scale(1.04); }
-    50% { opacity: 0.25; transform: scale(0.96); }
+    0%, 100% { opacity: 0.96; transform: scale3d(1.04, 1.04, 1); }
+    50% { opacity: 0.25; transform: scale3d(0.96, 0.96, 1); }
   }
 
   /* Tarjeta principal con marco que cambia de color */
@@ -242,8 +243,9 @@
     padding: 34px 26px 26px;
     text-align: center;
     overflow: hidden;
+    contain: layout style paint;
     animation:
-      cardEntrance 0.8s cubic-bezier(0.22, 1, 0.36, 1) both,
+      cardEntrance 0.75s cubic-bezier(0.22, 1, 0.36, 1) both,
       frameColorShift 8s ease-in-out infinite;
     will-change: border-color, box-shadow, transform, opacity;
   }
@@ -251,11 +253,11 @@
   @keyframes cardEntrance {
     from {
       opacity: 0;
-      transform: translateY(20px) scale(0.98);
+      transform: translate3d(0, 18px, 0) scale(0.98);
     }
     to {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translate3d(0, 0, 0) scale(1);
     }
   }
 
@@ -290,6 +292,7 @@
     height: 100%;
     pointer-events: none;
     z-index: 2;
+    contain: strict;
   }
 
   /* Iluminación cálida suave */
@@ -314,8 +317,8 @@
 
   /* Logo PNG sin fondo */
   .logo-container {
-    width: 215px;
-    height: 90px;
+    width: 255px;
+    height: 112px;
     margin: 0 auto 14px;
     display: flex;
     align-items: center;
@@ -332,30 +335,30 @@
   }
 
   @keyframes logoFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -4px, 0); }
   }
 
-  /* Animaciones de entrada suaves sin ocultar contenido si tarda */
+  /* Animaciones de entrada suaves */
   .anim-block {
-    animation: smoothReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: smoothReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  .d1 { animation-delay: 0.08s; }
-  .d2 { animation-delay: 0.16s; }
-  .d3 { animation-delay: 0.24s; }
-  .d4 { animation-delay: 0.32s; }
-  .d5 { animation-delay: 0.40s; }
-  .d6 { animation-delay: 0.48s; }
+  .d1 { animation-delay: 0.06s; }
+  .d2 { animation-delay: 0.12s; }
+  .d3 { animation-delay: 0.18s; }
+  .d4 { animation-delay: 0.24s; }
+  .d5 { animation-delay: 0.30s; }
+  .d6 { animation-delay: 0.36s; }
 
   @keyframes smoothReveal {
     from {
-      opacity: 0.15;
-      transform: translateY(10px);
+      opacity: 0.2;
+      transform: translate3d(0, 8px, 0);
     }
     to {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
     }
   }
 
@@ -363,22 +366,21 @@
   .gold-lit {
     color: var(--dorado-brillo);
     text-shadow:
-      0 0 8px rgba(242, 196, 100, 0.55),
-      0 0 20px rgba(242, 196, 100, 0.3);
+      0 0 9px rgba(242, 196, 100, 0.65),
+      0 0 22px rgba(242, 196, 100, 0.38);
     animation: goldIllumination 3.2s ease-in-out infinite;
-    will-change: text-shadow;
   }
 
   @keyframes goldIllumination {
     0%, 100% {
       text-shadow:
-        0 0 7px rgba(242, 196, 100, 0.45),
-        0 0 16px rgba(242, 196, 100, 0.22);
+        0 0 8px rgba(242, 196, 100, 0.55),
+        0 0 18px rgba(242, 196, 100, 0.28);
     }
     50% {
       text-shadow:
-        0 0 12px rgba(255, 240, 191, 0.85),
-        0 0 26px rgba(242, 196, 100, 0.5);
+        0 0 14px rgba(255, 245, 205, 0.95),
+        0 0 28px rgba(242, 196, 100, 0.62);
     }
   }
 
@@ -392,9 +394,11 @@
   .title-main {
     font-family: var(--font-serif);
     font-style: italic;
-    font-size: 2.35rem;
+    font-size: 2.15rem;
     font-weight: 700;
     line-height: 1.15;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
     margin-bottom: 8px;
   }
 
@@ -413,11 +417,11 @@
   }
 
   @keyframes pillGentlePulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.025); }
+    0%, 100% { transform: scale3d(1, 1, 1); }
+    50% { transform: scale3d(1.025, 1.025, 1); }
   }
 
-  /* Mensaje de agradecimiento más bonito y elegante */
+  /* Mensaje de agradecimiento elegante */
   .message-main {
     font-family: var(--font-serif);
     font-style: italic;
@@ -481,7 +485,7 @@
   }
 
   .info-rect:hover {
-    transform: translateY(-2px);
+    transform: translate3d(0, -2px, 0);
     border-color: var(--dorado-brillo);
   }
 
@@ -527,8 +531,8 @@
   }
 
   @keyframes giftSway {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -4px, 0); }
   }
 
   .real-gift .lid {
@@ -624,8 +628,22 @@
     margin-left: 4px;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .santa-flight,
+    .bulb,
+    .card,
+    .warm-glow,
+    .logo-container,
+    .year-pill,
+    .real-gift,
+    .gold-lit {
+      animation: none !important;
+    }
+  }
+
   @media (max-width: 440px) {
-    .title-main { font-size: 1.9rem; }
+    .logo-container { width: 225px; height: 98px; }
+    .title-main { font-size: 1.72rem; }
     .card { padding: 28px 18px 22px; }
     .message-main { font-size: 1.08rem; }
     .info-value { font-size: 1.12rem; }
@@ -664,7 +682,7 @@
   <!-- Santa volador usando Santa.png cada 20s -->
   <div class="santa-flight" aria-hidden="true">
     <div class="ho-bubble">¡Ho, ho, ho!</div>
-    <img class="santa-img" src="Santa.png" alt="Santa Claus">
+    <img class="santa-img" src="Santa.png" alt="Santa Claus" decoding="async">
   </div>
 
   <!-- Copos de nieve por fuera de la tarjeta -->
@@ -679,10 +697,10 @@
     <div class="card-content">
       <!-- Logo PNG sin fondo -->
       <div class="logo-container">
-        <img src="logo-biciclos.png" alt="Logo Biciclos">
+        <img src="logo-biciclos.png" alt="Logo Biciclos" decoding="async">
       </div>
 
-      <h1 class="title-main gold-lit anim-block d1">invitación cena navideña</h1>
+      <h1 class="title-main gold-lit anim-block d1">INVITACIÓN CENA NAVIDEÑA</h1>
       <div class="year-pill gold-lit anim-block d2">2026-2027</div>
 
       <p class="message-main anim-block d3">
@@ -760,7 +778,7 @@
       try {
         await bgMusic.play();
       } catch (err) {
-        // Espera el primer toque o clic si el navegador bloqueó el autoplay
+        // Espera interacción del usuario si el navegador bloquea el autoplay
       }
     }
 
@@ -801,7 +819,7 @@
       }
     });
 
-    // --- Copos de nieve por fuera y por dentro de la tarjeta ---
+    // --- Copos de nieve optimizados con sprite pre-renderizado ---
     const outerCanvas = document.getElementById('snow-outer');
     const outerCtx = outerCanvas.getContext('2d', { alpha: true });
 
@@ -809,60 +827,79 @@
     const innerCtx = innerCanvas.getContext('2d', { alpha: true });
     const cardEl = document.querySelector('.card');
 
+    function createFlakeSprite(radius) {
+      const pad = Math.ceil(radius * 2.4);
+      const sprite = document.createElement('canvas');
+      sprite.width = pad * 2;
+      sprite.height = pad * 2;
+      const sctx = sprite.getContext('2d');
+
+      sctx.translate(pad, pad);
+      sctx.strokeStyle = 'rgba(255, 252, 245, 0.88)';
+      sctx.lineWidth = 1.15;
+      sctx.lineCap = 'round';
+
+      const branch = radius * 0.38;
+      for (let i = 0; i < 6; i++) {
+        sctx.beginPath();
+        sctx.moveTo(0, 0);
+        sctx.lineTo(0, -radius);
+        sctx.moveTo(0, -radius * 0.58);
+        sctx.lineTo(-branch, -radius * 0.85);
+        sctx.moveTo(0, -radius * 0.58);
+        sctx.lineTo(branch, -radius * 0.85);
+        sctx.stroke();
+        sctx.rotate(Math.PI / 3);
+      }
+
+      return { sprite, half: pad };
+    }
+
+    const sprites = [
+      createFlakeSprite(4.5),
+      createFlakeSprite(6.5),
+      createFlakeSprite(8.5)
+    ];
+
     let outerW = outerCanvas.width = window.innerWidth;
     let outerH = outerCanvas.height = window.innerHeight;
-    let innerW = innerCanvas.width = cardEl.clientWidth;
-    let innerH = innerCanvas.height = cardEl.clientHeight;
+    let innerW = innerCanvas.width = Math.max(1, cardEl.clientWidth);
+    let innerH = innerCanvas.height = Math.max(1, cardEl.clientHeight);
 
     function syncSizes() {
       outerW = outerCanvas.width = window.innerWidth;
       outerH = outerCanvas.height = window.innerHeight;
-      innerW = innerCanvas.width = cardEl.clientWidth;
-      innerH = innerCanvas.height = cardEl.clientHeight;
+      innerW = innerCanvas.width = Math.max(1, cardEl.clientWidth);
+      innerH = innerCanvas.height = Math.max(1, cardEl.clientHeight);
     }
 
     window.addEventListener('resize', syncSizes, { passive: true });
     window.addEventListener('load', syncSizes, { passive: true });
 
-    function createFlakes(count, w, h, minSize, maxSize) {
+    function createFlakes(count, w, h, scaleMin, scaleMax) {
       return Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        size: Math.random() * (maxSize - minSize) + minSize,
-        speedY: Math.random() * 0.7 + 0.32,
-        driftX: Math.random() * 0.36 - 0.18,
+        spriteObj: sprites[Math.floor(Math.random() * sprites.length)],
+        scale: Math.random() * (scaleMax - scaleMin) + scaleMin,
+        speedY: Math.random() * 0.72 + 0.32,
+        driftX: Math.random() * 0.35 - 0.175,
         angle: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 0.012,
-        alpha: Math.random() * 0.42 + 0.32
+        spin: (Math.random() - 0.5) * 0.011,
+        alpha: Math.random() * 0.4 + 0.32
       }));
     }
 
-    const outerFlakes = createFlakes(Math.min(36, Math.floor(outerW / 32)), outerW, outerH, 4.5, 9.5);
-    const innerFlakes = createFlakes(18, innerW, innerH, 3.5, 7);
+    const outerFlakes = createFlakes(Math.min(34, Math.floor(outerW / 34)), outerW, outerH, 0.75, 1.15);
+    const innerFlakes = createFlakes(16, innerW, innerH, 0.6, 0.9);
 
-    function drawSnowflake(ctx, f) {
+    function drawSpriteFlake(ctx, f) {
+      const size = f.spriteObj.half * 2 * f.scale;
       ctx.save();
+      ctx.globalAlpha = f.alpha;
       ctx.translate(f.x, f.y);
       ctx.rotate(f.angle);
-      ctx.strokeStyle = `rgba(255, 252, 245, ${f.alpha})`;
-      ctx.lineWidth = 1.1;
-      ctx.lineCap = 'round';
-
-      const r = f.size;
-      const branch = r * 0.38;
-
-      for (let i = 0; i < 6; i++) {
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(0, -r);
-        ctx.moveTo(0, -r * 0.58);
-        ctx.lineTo(-branch, -r * 0.85);
-        ctx.moveTo(0, -r * 0.58);
-        ctx.lineTo(branch, -r * 0.85);
-        ctx.stroke();
-        ctx.rotate(Math.PI / 3);
-      }
-
+      ctx.drawImage(f.spriteObj.sprite, -size / 2, -size / 2, size, size);
       ctx.restore();
     }
 
@@ -870,37 +907,39 @@
       for (let i = 0; i < list.length; i++) {
         const f = list[i];
         f.y += f.speedY;
-        f.x += f.driftX + Math.sin(f.y * 0.012) * 0.22;
+        f.x += f.driftX + Math.sin(f.y * 0.012) * 0.2;
         f.angle += f.spin;
 
-        if (f.y > h + 14) {
-          f.y = -14;
+        if (f.y > h + 20) {
+          f.y = -20;
           f.x = Math.random() * w;
         }
-        if (f.x > w + 14) f.x = -14;
-        if (f.x < -14) f.x = w + 14;
+        if (f.x > w + 20) f.x = -20;
+        if (f.x < -20) f.x = w + 20;
       }
     }
+
+    let rafId = null;
 
     function renderAllSnow() {
-      outerCtx.clearRect(0, 0, outerW, outerH);
-      innerCtx.clearRect(0, 0, innerW, innerH);
+      if (!document.hidden) {
+        outerCtx.clearRect(0, 0, outerW, outerH);
+        innerCtx.clearRect(0, 0, innerW, innerH);
 
-      stepFlakes(outerFlakes, outerW, outerH);
-      stepFlakes(innerFlakes, innerW, innerH);
+        stepFlakes(outerFlakes, outerW, outerH);
+        stepFlakes(innerFlakes, innerW, innerH);
 
-      for (let i = 0; i < outerFlakes.length; i++) {
-        drawSnowflake(outerCtx, outerFlakes[i]);
+        for (let i = 0; i < outerFlakes.length; i++) {
+          drawSpriteFlake(outerCtx, outerFlakes[i]);
+        }
+        for (let i = 0; i < innerFlakes.length; i++) {
+          drawSpriteFlake(innerCtx, innerFlakes[i]);
+        }
       }
-      for (let i = 0; i < innerFlakes.length; i++) {
-        drawSnowflake(innerCtx, innerFlakes[i]);
-      }
-
-      requestAnimationFrame(renderAllSnow);
+      rafId = requestAnimationFrame(renderAllSnow);
     }
 
-    renderAllSnow();
+    rafId = requestAnimationFrame(renderAllSnow);
   </script>
 </body>
 </html>
-```[cite: 1, 2, 3]

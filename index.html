@@ -102,33 +102,13 @@
   }
 
   @keyframes flySanta {
-    0% {
-      transform: translate3d(0, 0, 0);
-      opacity: 0;
-    }
-    2% {
-      opacity: 1;
-    }
-    10% {
-      transform: translate3d(25vw, -12px, 0);
-      opacity: 1;
-    }
-    20% {
-      transform: translate3d(52vw, 9px, 0);
-      opacity: 1;
-    }
-    30% {
-      transform: translate3d(82vw, -9px, 0);
-      opacity: 1;
-    }
-    34% {
-      transform: translate3d(calc(100vw + 260px), 0, 0);
-      opacity: 0;
-    }
-    100% {
-      transform: translate3d(calc(100vw + 260px), 0, 0);
-      opacity: 0;
-    }
+    0% { transform: translate3d(0, 0, 0); opacity: 0; }
+    2% { opacity: 1; }
+    10% { transform: translate3d(25vw, -12px, 0); opacity: 1; }
+    20% { transform: translate3d(52vw, 9px, 0); opacity: 1; }
+    30% { transform: translate3d(82vw, -9px, 0); opacity: 1; }
+    34% { transform: translate3d(calc(100vw + 260px), 0, 0); opacity: 0; }
+    100% { transform: translate3d(calc(100vw + 260px), 0, 0); opacity: 0; }
   }
 
   .ho-bubble {
@@ -241,7 +221,7 @@
     50% { opacity: 0.25; transform: scale3d(0.96, 0.96, 1); }
   }
 
-  /* Tarjeta principal con identidad verde + naranja + toque navideño */
+  /* Tarjeta principal */
   .card {
     position: relative;
     z-index: 3;
@@ -261,36 +241,17 @@
   }
 
   @keyframes cardEntrance {
-    from {
-      opacity: 0;
-      transform: translate3d(0, 18px, 0) scale(0.98);
-    }
-    to {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-    }
+    from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.98); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
   }
 
   @keyframes frameBrandShift {
-    0% {
-      border-color: #22a83a;
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 24px rgba(34, 168, 58, 0.42);
-    }
-    33% {
-      border-color: var(--biciclos-naranja);
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 26px rgba(245, 124, 0, 0.45);
-    }
-    66% {
-      border-color: #d62839;
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 24px rgba(214, 40, 57, 0.4);
-    }
-    100% {
-      border-color: #22a83a;
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 24px rgba(34, 168, 58, 0.42);
-    }
+    0% { border-color: #22a83a; box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 24px rgba(34, 168, 58, 0.42); }
+    33% { border-color: var(--biciclos-naranja); box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 26px rgba(245, 124, 0, 0.45); }
+    66% { border-color: #d62839; box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 24px rgba(214, 40, 57, 0.4); }
+    100% { border-color: #22a83a; box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 24px rgba(34, 168, 58, 0.42); }
   }
 
-  /* Nieve dentro de la tarjeta */
   #snow-inner {
     position: absolute;
     inset: 0;
@@ -301,7 +262,6 @@
     contain: strict;
   }
 
-  /* Iluminación cálida verde/naranja suave */
   .warm-glow {
     position: absolute;
     inset: 0;
@@ -321,7 +281,6 @@
     z-index: 3;
   }
 
-  /* Logo Biciclos 3x más grande (1080x474 base, escalado al ancho disponible) */
   .logo-container {
     width: 1080px;
     max-width: 100%;
@@ -347,7 +306,6 @@
     50% { transform: translate3d(0, -4px, 0); }
   }
 
-  /* Animaciones de entrada suaves */
   .anim-block {
     animation: smoothReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
@@ -360,17 +318,10 @@
   .d6 { animation-delay: 0.36s; }
 
   @keyframes smoothReveal {
-    from {
-      opacity: 0.2;
-      transform: translate3d(0, 8px, 0);
-    }
-    to {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
+    from { opacity: 0.2; transform: translate3d(0, 8px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
   }
 
-  /* Título principal INVITACIÓN CENA NAVIDEÑA en BOLD y alta legibilidad */
   .title-bold-gold {
     font-family: var(--font-sans);
     font-weight: 800;
@@ -380,24 +331,18 @@
     text-transform: uppercase;
     margin-bottom: 10px;
     color: var(--biciclos-naranja-brillo);
-    text-shadow:
-      0 2px 0 rgba(0, 0, 0, 0.88),
-      0 0 14px rgba(245, 124, 0, 0.5);
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.88), 0 0 14px rgba(245, 124, 0, 0.5);
     animation: boldTitleGlow 3.2s ease-in-out infinite;
   }
 
   @keyframes boldTitleGlow {
     0%, 100% {
       color: var(--biciclos-naranja-brillo);
-      text-shadow:
-        0 2px 0 rgba(0, 0, 0, 0.88),
-        0 0 12px rgba(245, 124, 0, 0.42);
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.88), 0 0 12px rgba(245, 124, 0, 0.42);
     }
     50% {
       color: #ffd180;
-      text-shadow:
-        0 2px 0 rgba(0, 0, 0, 0.88),
-        0 0 18px rgba(245, 124, 0, 0.72);
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.88), 0 0 18px rgba(245, 124, 0, 0.72);
     }
   }
 
@@ -443,7 +388,6 @@
     50% { transform: scale3d(1.025, 1.025, 1); }
   }
 
-  /* Mensaje de agradecimiento de un solo tono y alto contraste */
   .message-main {
     font-family: var(--font-serif);
     font-style: italic;
@@ -485,7 +429,7 @@
     color: var(--biciclos-naranja-brillo);
   }
 
-  /* Rectángulos de un solo tono: etiqueta arriba y dato abajo */
+  /* Rectángulos de información */
   .info-grid {
     display: flex;
     flex-direction: column;
@@ -513,6 +457,35 @@
     border-color: var(--biciclos-naranja-brillo);
   }
 
+  /* Estilo especial para el enlace a Google Maps */
+  .info-link {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .map-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 4px;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: rgba(245, 124, 0, 0.16);
+    border: 1px solid rgba(255, 171, 64, 0.55);
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: var(--biciclos-naranja-brillo);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .info-link:hover .map-hint {
+    background: var(--biciclos-naranja);
+    color: #0c2e14;
+  }
+
   .info-label {
     font-family: var(--font-sans);
     font-size: 0.74rem;
@@ -530,7 +503,7 @@
     letter-spacing: 0.4px;
   }
 
-  /* Regalos navideños realistas con leve movimiento */
+  /* Regalos navideños */
   .gifts-showcase {
     display: flex;
     justify-content: center;
@@ -547,13 +520,8 @@
     will-change: transform;
   }
 
-  .real-gift:nth-child(2) {
-    animation-delay: 0.4s;
-  }
-
-  .real-gift:nth-child(3) {
-    animation-delay: 0.8s;
-  }
+  .real-gift:nth-child(2) { animation-delay: 0.4s; }
+  .real-gift:nth-child(3) { animation-delay: 0.8s; }
 
   @keyframes giftSway {
     0%, 100% { transform: translate3d(0, 0, 0); }
@@ -606,37 +574,15 @@
     z-index: 4;
   }
 
-  .gift-box-red {
-    width: 38px;
-    height: 34px;
-    background: #b51224;
-  }
+  .gift-box-red { width: 38px; height: 34px; background: #b51224; }
+  .gift-box-red .lid { background: #cf172c; }
 
-  .gift-box-red .lid {
-    background: #cf172c;
-  }
+  .gift-box-green { width: 46px; height: 42px; background: var(--biciclos-verde); }
+  .gift-box-green .lid { background: #22a83a; }
 
-  .gift-box-green {
-    width: 46px;
-    height: 42px;
-    background: var(--biciclos-verde);
-  }
+  .gift-box-crimson { width: 36px; height: 32px; background: #8c0c1a; }
+  .gift-box-crimson .lid { background: #a61020; }
 
-  .gift-box-green .lid {
-    background: #22a83a;
-  }
-
-  .gift-box-crimson {
-    width: 36px;
-    height: 32px;
-    background: #8c0c1a;
-  }
-
-  .gift-box-crimson .lid {
-    background: #a61020;
-  }
-
-  /* Firma institucional de la empresa */
   .footer-company {
     margin-top: 12px;
     padding-top: 12px;
@@ -659,14 +605,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .santa-flight,
-    .bulb,
-    .card,
-    .warm-glow,
-    .logo-container,
-    .year-pill,
-    .real-gift,
-    .title-bold-gold {
+    .santa-flight, .bulb, .card, .warm-glow, .logo-container, .year-pill, .real-gift, .title-bold-gold {
       animation: none !important;
     }
   }
@@ -720,7 +659,6 @@
   <!-- Tarjeta principal -->
   <main class="card">
     <div class="warm-glow"></div>
-    <!-- Copos de nieve por dentro de la tarjeta -->
     <canvas id="snow-inner"></canvas>
 
     <div class="card-content">
@@ -744,21 +682,28 @@
         <span class="verse-cite-bottom">(Isaías 43:18-19)</span>
       </div>
 
-      <!-- Rectángulos de un solo tono: etiqueta arriba y dato abajo -->
+      <!-- Rectángulos de información -->
       <div class="info-grid anim-block d5">
-        <div class="info-rect">
+        <a
+          class="info-rect info-link"
+          href="https://maps.app.goo.gl/wUEmXWnpqnqgHkqn8"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Abrir ubicación de Hotel Casa Nery en Google Maps"
+        >
           <span class="info-label">Lugar</span>
           <span class="info-value">Hotel Casa Nery</span>
-        </div>
+          <span class="map-hint">📍 Ver ubicación en Google Maps →</span>
+        </a>
 
         <div class="info-rect">
-          <span class="info-label">Dia</span>
+          <span class="info-label">Día</span>
           <span class="info-value">Domingo 20 de diciembre 2026</span>
         </div>
 
         <div class="info-rect">
           <span class="info-label">Hora</span>
-          <span class="info-value">6:30 p.m</span>
+          <span class="info-value">6:30 p. m.</span>
         </div>
       </div>
 
@@ -795,7 +740,7 @@
   </main>
 
   <script>
-    // --- Audio al 30% de volumen: reproducir siempre al abrir, verde sonando / gris apagado ---
+    // --- Audio al 30% de volumen ---
     const bgMusic = document.getElementById('bg-music');
     const audioBtn = document.getElementById('audio-toggle');
     const MUSIC_VOLUME = 0.3;
@@ -866,7 +811,7 @@
       }
     });
 
-    // --- Copos de nieve optimizados con sprite pre-renderizado ---
+    // --- Copos de nieve optimizados ---
     const outerCanvas = document.getElementById('snow-outer');
     const outerCtx = outerCanvas.getContext('2d', { alpha: true });
 
